@@ -8,7 +8,7 @@ import {
   criarTarefa, moverTarefa, renomearTarefa, apagarTarefa,
   ligarTarefa, moverBalao, arrumarFluxo, definirEspera, salvarTarefa,
 } from '@/lib/tarefas.js';
-import { criarLancamento, apagarLancamento } from '@/lib/lancamentos.js';
+import { criarLancamento, apagarLancamento, receberLancamento } from '@/lib/lancamentos.js';
 import { criarContato, salvarCampoContato, apagarContato } from '@/lib/contatos.js';
 import {
   criarParceiro, salvarParceiro, revelarPagamento, vincularParceiro,
@@ -118,6 +118,10 @@ export async function criarLancamentoAcao(negocioId, dados) {
 
 export async function apagarLancamentoAcao(lancamentoId) {
   return executar((c) => apagarLancamento(c, lancamentoId));
+}
+
+export async function receberLancamentoAcao(lancamentoId) {
+  return executar((c) => receberLancamento(c, lancamentoId));
 }
 
 export async function criarParceiroAcao(dados) {
