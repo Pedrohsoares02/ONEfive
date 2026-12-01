@@ -207,11 +207,12 @@
 /* ---------- Imersão Pocket: aro com as cinco cores girando ---------- */
 .of-pf-pocket { background: var(--bg-body); }
 .of-pf-pocket__caixa { position: relative; border-radius: 22px; padding: 1.5px; overflow: hidden; isolation: isolate; }
-.of-pf-pocket__aro {
-    position: absolute; inset: -60%; z-index: -1;
-    background: var(--grad-five-conic); animation: ofpf-gira 9s linear infinite; opacity: .85;
+.of-pf-pocket__aro { /* quadrado maior que a diagonal da caixa: girando, cobre a borda toda */
+    position: absolute; z-index: -1; left: 50%; top: 50%; width: 150%; aspect-ratio: 1;
+    background: var(--grad-five-conic); opacity: .85;
+    transform: translate(-50%, -50%); animation: ofpf-gira 9s linear infinite;
 }
-@keyframes ofpf-gira { to { transform: rotate(360deg); } }
+@keyframes ofpf-gira { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .of-pf-pocket__miolo {
     display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center;
     border-radius: 21px; background: var(--bg-canvas); padding: clamp(1.6rem, 5vw, 3.75rem);
