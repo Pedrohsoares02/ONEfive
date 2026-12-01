@@ -15,6 +15,7 @@ import {
   mudarPercentual, desvincularParceiro, pagarComissao,
 } from '@/lib/parceiros.js';
 import { percentualDeTexto } from '@/lib/comissao.js';
+import { enviarContrato, pdfDoContrato } from '@/lib/contratos.js';
 import { ehRedirecionamento } from '@/lib/erros.js';
 
 /* Toda ação volta { ok } ou { erro: <frase> }: a tela mostra a frase e
@@ -156,4 +157,19 @@ export async function desvincularParceiroAcao(negocioId, parceiroId) {
 
 export async function pagarComissaoAcao(negocioId, parceiroId) {
   return executar((c) => pagarComissao(c, negocioId, parceiroId));
+}
+
+/* Prévia: o PDF volta em base64 para a tela abrir. Não envia nem grava. */
+export async function previaContratoAcao(parceiroId) {
+  try {
+    const { pdf } = await pdfDoContrato(await criarClienteServidor(), parceiroId);
+    return { ok: true, pdf: Buffer.from(pdf).toString('base64') };
+  } catch (erro) {
+    if (ehRedirecionamento(erro)) throw erro;
+    return { erro: erro.message };
+  }
+}
+
+export async function enviarContratoAcao(parceiroId) {
+  return executar((c) => enviarContrato(c, parceiroId));
 }

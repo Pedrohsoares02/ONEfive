@@ -1679,3 +1679,9 @@ dialog.ed-janela::backdrop { background: rgba(42, 21, 69, .4); backdrop-filter: 
 .pa-comissoes { margin-bottom: 12px; }
 .pa-comissoes li { flex-wrap: wrap; }
 .pa-pagar { padding: 6px 14px; font-size: 13px; }
+
+/* contrato do parceiro */
+.pa-contrato { padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 4px; justify-items: start; }
+.pa-contrato__acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pa-contrato__acoes .pn-acao { padding: 7px 14px; font-size: 13px; text-decoration: none; }
+.pa-revelado { margin: 0 0 4px; font-size: 13.5px; overflow-wrap: anywhere; }

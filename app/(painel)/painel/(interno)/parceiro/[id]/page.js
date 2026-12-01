@@ -10,6 +10,9 @@ import { ehLead } from '@/lib/funil.js';
 import FormParceiro from '@/components/painel/FormParceiro.js';
 import RevelarPagamento from '@/components/painel/RevelarPagamento.js';
 import Numero from '@/components/painel/NumeroParceiro.js';
+import ContratoParceiro from '@/components/painel/ContratoParceiro.js';
+import { lerContratos } from '@/lib/contratos.js';
+import { faltasParaContrato } from '@/lib/minutaParceiro.js';
 
 // Página de usuário logado: lê cookie de sessão, nada aqui pode ser
 // pré-renderizado. Rota bloqueante é o comportamento correto.
@@ -35,6 +38,7 @@ export default async function PaginaParceiro({ params }) {
 
   const [parceiro] = await lerParceiros(cliente, id);
   if (!parceiro) notFound();
+  const contratos = await lerContratos(cliente, id);
 
   const v = parceiro.vinculos;
   const projetos = v.filter((x) => !ehLead(x.negocio));
@@ -71,8 +75,18 @@ export default async function PaginaParceiro({ params }) {
           </dl>
           {parceiro.observacoes && <p className="pa-obs">{parceiro.observacoes}</p>}
           <div className="pa-dado">
-            <p className="fc-rot">Dado de pagamento</p>
-            <RevelarPagamento parceiroId={parceiro.id} tipo={parceiro.pagamento_tipo} />
+            <p className="fc-rot">Dados protegidos</p>
+            <RevelarPagamento
+              parceiroId={parceiro.id} tipo={parceiro.pagamento_tipo}
+              temAlgo={Boolean(parceiro.pagamento_tipo || parceiro.tem_documento || parceiro.tem_endereco)}
+            />
+          </div>
+          <div className="pa-dado">
+            <p className="fc-rot">Contrato</p>
+            <ContratoParceiro
+              parceiroId={parceiro.id} contratos={contratos}
+              faltas={faltasParaContrato(parceiro)} configurado={Boolean(process.env.AUTENTIQUE_TOKEN)}
+            />
           </div>
         </aside>
 
