@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parceiros | ONEfive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Poppins:wght@600&display=swap');
+:root {
+  --ink:#2A1545; --paper:#F8F7FB; --card:#FFFFFF; --muted:#6B6280; --line:#E7E3EE;
+  --vivo:#E6186F; --risk:#C9145E; --warn:#A8780C; --cool:#1F6FB2; --dados:#8E5BB5;
+  --soft:#F0EBF7; --success:#28664E; --radius:12px;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:400 15px/1.5 Inter,Arial,sans-serif; }
+[hidden] { display:none !important; }
+h1,h2,h3,p { margin:0; }
+h1,h2,h3,.metric strong { font-family:Poppins,Inter,sans-serif; font-weight:600; letter-spacing:-.035em; }
+h1 { font-size:clamp(32px,5vw,48px); line-height:1.12; }
+h2 { font-size:23px; line-height:1.25; }
+h3 { font-size:17px; }
+a { color:inherit; }
+button,input,textarea { font:inherit; color:inherit; }
+button { cursor:pointer; }
+button:disabled { cursor:default; opacity:.5; }
+:focus-visible { outline:2px solid var(--cool); outline-offset:3px; }
+.mono { font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; }
+.muted { color:var(--muted); }
+.small { font-size:13px; }
+.wrap { width:min(100% - 48px,1200px); margin-inline:auto; }
+.mast { background:var(--card); border-bottom:1px solid var(--line); }
+.mast .wrap { min-height:72px; display:flex; align-items:center; gap:28px; }
+.wordmark { font:600 23px Poppins,Inter,sans-serif; letter-spacing:-.07em; }
+.wordmark span { color:var(--vivo); }
+.mast nav { display:flex; gap:4px; border-left:1px solid var(--line); padding-left:24px; }
+.mast nav a { text-decoration:none; padding:9px 15px; border-radius:999px; font-size:14px; color:var(--muted); font-weight:500; }
+.mast nav a:hover,.mast nav [aria-current] { background:var(--soft); color:var(--ink); }
+.mast .btn { margin-left:auto; }
+main { padding-block:38px 72px; }
+.page-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:25px; }
+.page-head p { margin-top:10px; }
+.crumb { display:inline-block; margin-bottom:16px; color:var(--muted); text-decoration:none; font-size:13px; }
+.crumb:hover,.text-action:hover,.name-link:hover { text-decoration:underline; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; white-space:nowrap; text-decoration:none; border:1px solid var(--line); background:var(--card); min-height:40px; padding:8px 15px; border-radius:999px; font-weight:600; font-size:13px; }
+.btn:hover { background:var(--soft); }
+.primary { background:var(--vivo); color:white; border-color:var(--vivo); }
+.primary:hover { background:var(--risk); border-color:var(--risk); }
+.text-action { border:0; padding:0; background:none; color:var(--ink); font-size:13px; font-weight:600; text-align:left; }
+.panel,.metric { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); }
+.metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:18px; }
+.metrics.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.metric { padding:16px 19px; }
+.metric strong { display:block; font-size:clamp(17px,2.4vw,27px); line-height:1.25; margin:6px 0 3px; overflow-wrap:anywhere; }
+.metric strong.mono { font-family:"JetBrains Mono",monospace; font-weight:500; letter-spacing:-.06em; }
+.metric.dark { background:var(--ink); border-color:var(--ink); color:white; }
+.metric.dark .muted { color:#E7DFF0; }
+.toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 19px; }
+.toolbar input { max-width:325px; }
+.table-scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th,td { border-top:1px solid var(--line); padding:13px 16px; vertical-align:middle; }
+th { background:#FCFBFE; color:var(--muted); font-size:12px; font-weight:600; white-space:nowrap; }
+th:first-child,td:first-child { padding-left:19px; }
+td:last-child,th:last-child { padding-right:19px; }
+tbody tr:last-child td:first-child { border-bottom-left-radius:12px; }
+tbody tr:hover { background:#FCFBFE; }
+.num { text-align:right; white-space:nowrap; }
+.name-link { text-decoration:none; font-weight:600; }
+.identity { display:flex; align-items:center; gap:11px; min-width:176px; }
+.identity div { min-width:0; }
+.avatar { flex:none; width:37px; height:37px; border-radius:10px; display:grid; place-items:center; background:var(--soft); font-size:12px; font-weight:600; }
+.avatar.company { color:#245A87; background:#EAF2F9; }
+.pill { display:inline-block; border-radius:999px; padding:3px 9px; background:var(--soft); font-size:12px; font-weight:500; white-space:nowrap; }
+.pill.paid { background:#E8F4EF; color:var(--success); }
+.pill.open { background:#FAF1DB; color:#765507; }
+.pill.future { background:#EAF2FA; color:#245A87; }
+.pill.risk { background:#FBE8F0; color:var(--risk); }
+.empty { padding:20px; color:var(--muted); }
+.layout { display:grid; grid-template-columns:minmax(265px,.84fr) minmax(0,1.65fr); gap:17px; align-items:start; }
+.stack { display:grid; gap:14px; min-width:0; }
+.box { padding:18px 19px; min-width:0; }
+.box h2,.box h3 { margin-bottom:12px; }
+.data-line { display:flex; gap:10px; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); }
+.data-line:last-child { border-bottom:0; }
+.data-line > :last-child { text-align:right; overflow-wrap:anywhere; min-width:0; }
+.note { margin-top:14px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.payment-data { margin-top:14px; border-top:1px solid var(--line); padding-top:13px; }
+.payment-data .btn { margin-top:8px; }
+.field { display:grid; gap:5px; min-width:0; }
+.field > label,.field > span:first-child,.label { font-size:13px; font-weight:600; }
+input,textarea { min-width:0; width:100%; border:1px solid var(--line); border-radius:10px; background:var(--card); padding:9px 12px; min-height:41px; }
+textarea { resize:vertical; min-height:75px; }
+input::placeholder { color:var(--muted); opacity:1; }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.field.wide { grid-column:1/-1; }
+.choice { position:relative; }
+.choice-trigger { text-align:left; display:flex; align-items:center; width:100%; justify-content:space-between; gap:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); padding:9px 12px; min-height:41px; }
+.chevron { flex:none; width:7px; height:7px; border:solid var(--ink); border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg); }
+.choice:has([aria-expanded="true"]) .chevron { transform:translateY(2px) rotate(225deg); }
+.menu { position:absolute; inset:calc(100% + 5px) 0 auto; z-index:4; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:0 10px 26px #2a15451f; max-height:235px; overflow:auto; }
+.menu button { display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; padding:8px 9px; background:var(--card); border:0; border-radius:8px; text-align:left; font-size:13px; }
+.menu button:hover,.menu button[aria-selected="true"] { background:var(--soft); }
+.menu button.create { color:var(--risk); font-weight:600; border-top:1px solid var(--line); }
+.menu-inline .menu { position:static; margin-top:5px; }
+.combo input { padding-right:38px; }
+.combo .toggle { position:absolute; top:0; right:0; width:34px; height:41px; border:0; display:grid; place-items:center; background:none; }
+.partner-editor { display:grid; gap:9px; }
+.partner-row { padding:9px 11px; background:var(--paper); border:1px solid var(--line); border-radius:10px; }
+.partner-row-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.partner-row label { display:flex; align-items:center; gap:5px; font-size:12px; }
+.partner-row input { width:73px; min-height:32px; padding:4px 7px; }
+.partner-row p { margin-top:5px; overflow-wrap:anywhere; }
+.quick-form { display:grid; grid-template-columns:minmax(0,1fr) 100px; gap:8px; background:var(--paper); padding:10px; border:1px solid var(--line); border-radius:10px; }
+.quick-form .actions { grid-column:1/-1; }
+.actions { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.finance-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+.finance-head h2 { margin:0; }
+.finance-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); border-radius:10px; background:var(--paper); margin-bottom:12px; }
+.finance-metrics div { padding:9px 11px; min-width:0; }
+.finance-metrics div + div { border-left:1px solid var(--line); }
+.finance-metrics strong { display:block; font-size:14px; overflow-wrap:anywhere; }
+.ledger { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+.ledger .amount { text-align:right; }
+.ledger .actions { justify-content:start; }
+.ledger .pill { margin-top:4px; }
+.kanban { display:grid; grid-template-columns:repeat(5,minmax(168px,1fr)); gap:10px; overflow-x:auto; padding-bottom:8px; }
+.lane { min-height:160px; background:#F1EEF6; padding:10px; border-radius:12px; }
+.lane h3 { margin-bottom:8px; }
+.business-card { background:white; border:1px solid var(--line); border-radius:10px; padding:9px; display:block; text-decoration:none; margin-bottom:7px; }
+.business-card:hover { border-color:var(--dados); }
+dialog { width:min(calc(100% - 26px),650px); max-height:calc(100% - 24px); border:1px solid var(--line); padding:0; color:var(--ink); border-radius:13px; box-shadow:0 16px 65px #2a154533; }
+.side-dialog { position:fixed; inset:0 0 0 auto; margin:0; height:100%; max-height:100%; width:min(100%,450px); border-radius:12px 0 0 12px; }
+dialog::backdrop { background:#2a15454f; }
+.dialog-head,.dialog-body,.dialog-foot { padding:15px 21px; }
+.dialog-head { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); }
+.dialog-head .btn { min-height:34px; padding:4px 11px; }
+.dialog-foot { border-top:1px solid var(--line); background:var(--card); display:flex; justify-content:flex-end; gap:8px; }
+.dialog-body .partner-editor { margin-top:14px; }
+.toast { position:fixed; bottom:16px; right:16px; background:var(--ink); color:white; border-radius:10px; padding:10px 14px; z-index:10; box-shadow:0 4px 16px #2a15452b; }
+.form-error { color:var(--risk); font-size:13px; }
+@media (min-width:850px) { .business-layout > aside { position:sticky; top:16px; } }
+@media (max-width:780px) {
+  .layout { grid-template-columns:1fr; }
+  .metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  main { padding-top:25px; }
+}
+@media (max-width:520px) {
+  .wrap { width:calc(100% - 24px); }
+  .mast .wrap { flex-wrap:wrap; gap:8px; padding-block:8px; }
+  .mast nav { order:3; width:100%; padding-left:0; border-left:0; }
+  .mast nav a { padding:6px 11px; }
+  .page-head { align-items:start; flex-wrap:wrap; }
+  .metric,.box { padding:12px; }
+  .dialog-head,.dialog-body,.dialog-foot { padding:12px; }
+  .metrics.three { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .toolbar { flex-wrap:wrap; padding:12px; }
+  .finance-metrics { grid-template-columns:1fr; }
+  .finance-metrics div + div { border-left:0; border-top:1px solid var(--line); }
+}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a href="#parceiros" class="wordmark" aria-label="ONEfive" style="text-decoration:none">ONE<span>five</span></a>
+    <nav aria-label="Painel">
+      <a href="#leads" data-nav="leads">Leads</a>
+      <a href="#projetos" data-nav="projetos">Projetos</a>
+      <a href="#parceiros" data-nav="parceiros">Parceiros</a>
+    </nav>
+    <button class="btn" type="button" id="new-deal">+ Novo negócio</button>
+  </div>
+</header>
+<main id="view" class="wrap"></main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>
+"use strict";
+
+const view = document.querySelector("#view");
+const dialog = document.querySelector("#dialog");
+const toast = document.querySelector("#toast");
+const stages = {
+  Lead: ["Contato", "Diagnóstico", "Proposta enviada", "Negociação", "Perdido"],
+  Projeto: ["Em andamento", "Em risco", "Concluído", "Encerrado"]
+};
+const owners = ["Ricardo", "Marina", "Daniel"];
+const money = value => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value / 100);
+const rate = value => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 }).format(value / 100) + "%";
+const cents = value => Math.round(Number(value || 0) * 100);
+const shortMoney = value => value ? money(value) : "R$ 0,00";
+const normalize = value => String(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const escapeText = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[char]));
+const dateLabel = value => value ? value.split("-").reverse().join("/") : "—";
+const partnerById = id => partners.find(partner => partner.id === Number(id));
+const sum = values => values.reduce((total, value) => total + value, 0);
+const commission = (amount, percentage) => Math.round(amount * percentage / 10000);
+const initials = name => name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
+
+const partners = [
+  { id:1, name:"Helena Duarte", type:"Pessoa", org:"Consultora em gestão pública", email:"helena@example.com", phone:"(47) 0000-0101", percent:500, paymentKind:"Chave PIX", payment:"helena.pagamentos@example.com", note:"Apoia a articulação com equipes municipais de planejamento." },
+  { id:2, name:"Ponte Cívica Tecnologia", type:"Empresa", org:"Integração de sistemas municipais", email:"contato@pontecivica.example", phone:"(47) 0000-0202", percent:700, paymentKind:"Conta bancária", payment:"Banco demonstração · Agência 0001 · Conta 00002-0", note:"Parceira de integração em projetos de dados e atendimento." },
+  { id:3, name:"Rafael Nunes", type:"Pessoa", org:"Consultor independente", email:"rafael@example.com", phone:"(48) 0000-0303", percent:300, paymentKind:"Chave PIX", payment:"rafael.pagamentos@example.com", note:"Atua com equipes de atendimento ao cidadão." },
+  { id:4, name:"Linha Norte Estratégia", type:"Empresa", org:"Consultoria em inovação pública", email:"contato@linhanorte.example", phone:"(47) 0000-0404", percent:1500, paymentKind:"Chave PIX", payment:"", note:"Cadastro inicial para futuras indicações." },
+  { id:5, name:"Marina Lopes", type:"Pessoa", org:"Especialista em serviços digitais", email:"marina@example.com", phone:"(41) 0000-0505", percent:600, paymentKind:"Chave PIX", payment:"marina.pagamentos@example.com", note:"Atua com transformação digital de serviços." }
+];
+const deals = [
+  { id:101, client:"Prefeitura de Serra Clara", title:"Central de serviços ao cidadão", kind:"Projeto", stage:"Em andamento", owner:"Ricardo", value:18000000, received:6000000, otherCost:9800000, date:"2026-08-12", decision:"Secretaria de Administração", note:"Recebimento da primeira parcela registrado.", links:[{ id:1, percent:1000, paid:0 }, { id:3, percent:300, paid:180000 }] },
+  { id:102, client:"Prefeitura de Rio do Vale", title:"Diagnóstico de processos municipais", kind:"Projeto", stage:"Concluído", owner:"Daniel", value:12000000, received:12000000, otherCost:7000000, date:"2026-05-18", decision:"Gabinete e Controladoria", note:"Entrega final validada.", links:[{ id:1, percent:500, paid:600000 }] },
+  { id:103, client:"Prefeitura de Vila das Araucárias", title:"Observatório de dados municipais", kind:"Projeto", stage:"Em risco", owner:"Marina", value:38000000, received:9500000, otherCost:22000000, date:"2026-07-06", decision:"Diretoria de Planejamento", note:"Próxima parcela em conferência.", links:[{ id:2, percent:700, paid:0 }] },
+  { id:104, client:"Prefeitura de Porto das Pedras", title:"Oficina de inovação em serviços", kind:"Lead", stage:"Negociação", owner:"Ricardo", value:9500000, received:0, otherCost:0, date:"2026-10-03", decision:"Secretaria de Governo", note:"Proposta em discussão.", links:[{ id:1, percent:500, paid:0 }] },
+  { id:105, client:"Prefeitura de Campo Sereno", title:"Redesenho do atendimento presencial", kind:"Projeto", stage:"Encerrado", owner:"Daniel", value:8200000, received:8200000, otherCost:5000000, date:"2026-04-14", decision:"Secretaria de Administração", note:"Projeto encerrado.", links:[{ id:5, percent:600, paid:492000 }] },
+  { id:106, client:"Prefeitura de Vale do Cedro", title:"Mapa de serviços digitais", kind:"Lead", stage:"Diagnóstico", owner:"Marina", value:22000000, received:0, otherCost:0, date:"2026-11-05", decision:"Diretoria de Governo Digital", note:"", links:[] },
+  { id:107, client:"Prefeitura de Lagoa Alta", title:"Portal integrado de atendimento", kind:"Lead", stage:"Proposta enviada", owner:"Ricardo", value:49500000, received:0, otherCost:0, date:"2026-10-22", decision:"Secretaria de Administração", note:"", links:[{ id:2, percent:700, paid:0 }] }
+];
+
+function commissionState(deal, link) {
+  const projected = deal.stage === "Perdido" ? 0 : commission(deal.value, link.percent);
+  const earned = commission(deal.received, link.percent);
+  return {
+    projected,
+    earned,
+    due: Math.max(0, earned - link.paid),
+    future: Math.max(0, projected - earned),
+    paid: link.paid
+  };
+}
+
+function historyFor(id) {
+  return deals.flatMap(deal => deal.links.filter(link => link.id === id).map(link => ({
+    deal, link, ...commissionState(deal, link)
+  })));
+}
+
+function partnerTotals(history) {
+  return {
+    generated: sum(history.filter(item => item.deal.kind === "Projeto").map(item => item.deal.value)),
+    paid: sum(history.map(item => item.paid)),
+    due: sum(history.map(item => item.due)),
+    future: sum(history.filter(item => item.deal.kind === "Projeto").map(item => item.future))
+  };
+}
+
+function metric(label, value, description = "", dark = false, numeric = true) {
+  return `<article class="metric ${dark ? "dark" : ""}"><div class="muted small">${label}</div>
+    <strong class="${numeric ? "mono" : ""}">${value}</strong>${description ? `<div class="muted small">${description}</div>` : ""}</article>`;
+}
+
+function showToast(message) {
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => { toast.hidden = true; }, 2600);
+}
+
+function listRows(query = "") {
+  const matches = partners.filter(partner => normalize([partner.name, partner.org, partner.type].join(" ")).includes(normalize(query)));
+  return matches.map(partner => {
+    const history = historyFor(partner.id);
+    const totals = partnerTotals(history);
+    return `<tr><td><div class="identity"><span class="avatar ${partner.type === "Empresa" ? "company" : ""}">${escapeText(initials(partner.name))}</span>
+      <div><a class="name-link" href="#parceiro/${partner.id}">${escapeText(partner.name)}</a><div class="muted small">${escapeText(partner.org || "Vínculo a completar")}</div></div></div></td>
+      <td><span class="pill">${escapeText(partner.type || "A definir")}</span></td><td class="mono num">${rate(partner.percent)}</td>
+      <td class="mono num">${history.length}</td><td class="mono num">${shortMoney(totals.due)}</td>
+      <td class="num"><a class="btn" href="#parceiro/${partner.id}" aria-label="Abrir ficha de ${escapeText(partner.name)}">Ver ficha →</a></td></tr>`;
+  }).join("") || '<tr><td class="empty" colspan="6">Nenhum parceiro encontrado.</td></tr>';
+}
+
+function renderPartners() {
+  const totals = partners.map(partner => partnerTotals(historyFor(partner.id)));
+  view.innerHTML = `<div class="page-head"><div><h1>Parceiros</h1><p class="muted">Cadastros, negócios indicados e comissões.</p></div>
+    <button class="btn primary" type="button" id="new-partner">+ Novo parceiro</button></div>
+    <section class="metrics three" aria-label="Resumo de parceiros">
+      ${metric("Parceiros cadastrados", partners.length)}
+      ${metric("Comissão a pagar agora", money(sum(totals.map(item => item.due))), "", true)}
+      ${metric("Comissão paga", money(sum(totals.map(item => item.paid))))}
+    </section>
+    <section class="panel"><div class="toolbar"><h2>Cadastro de parceiros</h2><input type="search" id="partner-search" aria-label="Buscar no cadastro" placeholder="Buscar por nome ou vínculo"></div>
+    <div class="table-scroll"><table><thead><tr><th>Parceiro</th><th>Tipo</th><th class="num">Percentual padrão</th><th class="num">Negócios</th><th class="num">A pagar agora</th><th><span class="muted">Ficha</span></th></tr></thead>
+    <tbody id="partner-rows">${listRows()}</tbody></table></div></section>`;
+  view.querySelector("#new-partner").onclick = () => openPartnerForm();
+  view.querySelector("#partner-search").oninput = event => { view.querySelector("#partner-rows").innerHTML = listRows(event.target.value); };
+}
+
+function historyStatus(item) {
+  if (item.deal.kind === "Lead" && item.future) return '<span class="pill future">Estimativa de lead</span>';
+  if (item.due && item.paid) return '<span class="pill open">Parcialmente paga</span>';
+  if (item.due) return '<span class="pill open">A pagar</span>';
+  if (item.paid && item.future) return '<span class="pill paid">Parcela paga</span>';
+  if (item.paid) return '<span class="pill paid">Paga</span>';
+  if (item.future) return '<span class="pill future">Aguardando recebimento</span>';
+  return "—";
+}
+
+function renderPartner(partner) {
+  const history = historyFor(partner.id);
+  const totals = partnerTotals(history);
+  view.innerHTML = `<a class="crumb" href="#parceiros">← Parceiros</a><div class="page-head"><div><h1>${escapeText(partner.name)}</h1>
+    <p class="muted">${escapeText([partner.type, partner.org].filter(Boolean).join(" · ") || "Cadastro inicial")}</p></div>
+    <button class="btn" id="edit-partner">Editar cadastro</button></div>
+    <section class="metrics" aria-label="Resumo do parceiro">
+      ${metric("Valor contratado", money(totals.generated), "Projetos indicados")}
+      ${metric("Comissão paga", money(totals.paid))}
+      ${metric("A pagar agora", money(totals.due), "Sobre valores já recebidos", true)}
+      ${metric("Condicionada a recebimentos", money(totals.future), "Saldo dos projetos contratados")}
+    </section>
+    <div class="layout"><aside class="panel box"><h2>Cadastro</h2>
+      <div class="data-line"><span class="muted">E-mail</span><span>${escapeText(partner.email || "—")}</span></div>
+      <div class="data-line"><span class="muted">Telefone</span><span>${escapeText(partner.phone || "—")}</span></div>
+      <div class="data-line"><span class="muted">Percentual padrão</span><span class="mono">${rate(partner.percent)}</span></div>
+      ${partner.note ? `<p class="note small">${escapeText(partner.note)}</p>` : ""}
+      <div class="payment-data"><h3>Dados de pagamento</h3>
+      ${partner.payment ? '<p id="payment-text" class="muted small">•••• ••••</p><button class="btn" id="reveal" aria-controls="payment-text" aria-expanded="false">Revelar dados de pagamento</button>' : '<p class="muted small">Dados de pagamento a cadastrar.</p>'}</div></aside>
+    <section class="panel"><div class="toolbar"><h2>Negócios indicados</h2><span class="muted small">${history.length} ${history.length === 1 ? "negócio" : "negócios"}</span></div>
+    ${history.length ? `<div class="table-scroll"><table><thead><tr><th>Negócio</th><th class="num">Valor / taxa</th><th class="num">Prevista</th><th class="num">A pagar / futura</th><th>Pagamento</th></tr></thead>
+      <tbody>${history.map(item => `<tr><td><a class="name-link" href="#negocio/${item.deal.id}">${escapeText(item.deal.title)}</a>
+        <div class="muted small">${escapeText(item.deal.client)} · ${item.deal.kind}</div></td>
+        <td class="num"><div class="mono">${money(item.deal.value)}</div><div class="mono muted small">${rate(item.link.percent)}</div></td>
+        <td class="num mono">${money(item.projected)}</td><td class="num"><div class="mono">${money(item.due)}</div><div class="mono muted small">${item.deal.kind === "Lead" ? "—" : money(item.future)}</div></td>
+        <td>${historyStatus(item)}${item.paid ? `<div class="small mono">${money(item.paid)} pagos</div>` : ""}</td></tr>`).join("")}</tbody></table></div>`
+      : '<div class="empty">Este parceiro ainda não está vinculado a nenhum negócio.</div>'}</section></div>`;
+  view.querySelector("#edit-partner").onclick = () => openPartnerForm(partner);
+  const reveal = view.querySelector("#reveal");
+  if (reveal) {
+    reveal.onclick = () => {
+      const visible = reveal.getAttribute("aria-expanded") === "false";
+      reveal.setAttribute("aria-expanded", String(visible));
+      reveal.textContent = visible ? "Ocultar dados de pagamento" : "Revelar dados de pagamento";
+      view.querySelector("#payment-text").textContent = visible ? `${partner.paymentKind} · ${partner.payment}` : "•••• ••••";
+    };
+  }
+}
+
+function choices(name, label, values, selected) {
+  return `<div class="field"><span id="${name}-label">${label}</span><div class="choice" data-choice="${name}">
+    <input type="hidden" name="${name}" value="${escapeText(selected)}">
+    <button type="button" class="choice-trigger" aria-labelledby="${name}-label ${name}-selected" aria-expanded="false" aria-controls="${name}-menu">
+      <span id="${name}-selected">${escapeText(selected)}</span><span class="chevron" aria-hidden="true"></span>
+    </button>
+    <div class="menu" id="${name}-menu" role="group" aria-labelledby="${name}-label" hidden>${choiceOptions(values)}</div></div></div>`;
+}
+
+function choiceOptions(values) {
+  return values.map(value => `<button type="button" data-value="${escapeText(value)}">${escapeText(value)}</button>`).join("");
+}
+
+function bindChoices(root) {
+  root.querySelectorAll("[data-choice]").forEach(choice => {
+    const trigger = choice.querySelector(".choice-trigger");
+    const menu = choice.querySelector(".menu");
+    const field = choice.querySelector("input");
+    function show(open) {
+      menu.hidden = !open;
+      trigger.setAttribute("aria-expanded", String(open));
+    }
+    trigger.onclick = () => show(menu.hidden);
+    menu.onclick = event => {
+      const option = event.target.closest("[data-value]");
+      if (!option) return;
+      field.value = option.dataset.value;
+      trigger.firstElementChild.textContent = field.value;
+      show(false);
+      trigger.focus();
+      field.dispatchEvent(new Event("change", { bubbles:true }));
+    };
+    choice.onfocusout = event => { if (!choice.contains(event.relatedTarget)) show(false); };
+    choice.onkeydown = event => {
+      if (event.key === "Escape" && !menu.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        show(false);
+        trigger.focus();
+      }
+      if (event.key === "ArrowDown" && event.target === trigger) {
+        event.preventDefault();
+        show(true);
+        menu.querySelector("button").focus();
+      }
+    };
+  });
+}
+
+function openDialog(title, body, action) {
+  dialog.innerHTML = `<form><div class="dialog-head"><h2 id="dialog-title">${title}</h2><button type="button" class="btn" data-close aria-label="Fechar">×</button></div>
+    <div class="dialog-body">${body}</div><div class="dialog-foot"><button type="button" class="btn" data-close>Cancelar</button><button class="btn primary" type="submit">${action}</button></div></form>`;
+  dialog.querySelectorAll("[data-close]").forEach(button => { button.onclick = () => dialog.close(); });
+  bindChoices(dialog);
+  if (!dialog.open) dialog.showModal();
+  return dialog.querySelector("form");
+}
+
+function inputField(name, label, value = "", options = "") {
+  return `<label class="field"><span>${label}</span><input name="${name}" value="${escapeText(value)}" ${options}></label>`;
+}
+
+function openPartnerForm(partner) {
+  const entry = partner || {};
+  const form = openDialog(partner ? "Editar parceiro" : "Novo parceiro", `<div class="fields">
+    ${inputField("name", "Nome", entry.name, "required maxlength=100")}
+    ${choices("type", "Tipo", ["A definir", "Pessoa", "Empresa"], entry.type || (partner ? "A definir" : "Pessoa"))}
+    ${inputField("email", "E-mail", entry.email, "type=email maxlength=120")}
+    ${inputField("phone", "Telefone", entry.phone, "type=tel maxlength=35")}
+    ${inputField("org", "Organização ou vínculo", entry.org, "maxlength=120")}
+    ${inputField("percent", "Percentual padrão (%)", entry.percent == null ? "" : entry.percent / 100, "type=number min=0 max=100 step=0.01 required")}
+    ${choices("paymentKind", "Tipo de dado para pagamento", ["Chave PIX", "Conta bancária"], entry.paymentKind || "Chave PIX")}
+    ${inputField("payment", partner ? "Substituir dado de pagamento" : "Chave PIX ou dados da conta", "", 'maxlength=150 autocomplete="off"')}
+    <label class="field wide"><span>Observações</span><textarea name="note" maxlength="500">${escapeText(entry.note)}</textarea></label>
+    </div>`, "Salvar parceiro");
+  form.onsubmit = event => {
+    event.preventDefault();
+    const items = new FormData(form);
+    const name = form.elements.name.value.trim();
+    if (!name) {
+      form.elements.name.setCustomValidity("Informe o nome do parceiro.");
+      form.elements.name.reportValidity();
+      return;
+    }
+    const fields = Object.fromEntries([...items].map(([key, value]) => [key, value.trim()]));
+    fields.percent = cents(fields.percent);
+    if (!fields.payment && partner) {
+      fields.payment = partner.payment;
+      fields.paymentKind = partner.paymentKind;
+    }
+    if (partner) Object.assign(partner, fields);
+    else {
+      fields.id = Math.max(...partners.map(item => item.id)) + 1;
+      partners.push(fields);
+    }
+    dialog.close();
+    navigate(`parceiro/${partner ? partner.id : fields.id}`);
+    showToast("Cadastro salvo.");
+  };
+  form.elements.name.oninput = () => form.elements.name.setCustomValidity("");
+}
+
+let editorCount = 0;
+function partnerEditor(root, links, getValue, onChange, openInitially = false, getReceived = () => 0) {
+  const menuId = "partner-options-" + ++editorCount;
+  root.classList.add("partner-editor");
+  root.innerHTML = `<div class="partner-rows"></div>
+    <div class="choice combo ${openInitially ? "menu-inline" : ""}">
+      <input type="search" role="combobox" aria-label="Buscar parceiro" aria-expanded="false" aria-controls="${menuId}" aria-autocomplete="list" placeholder="Buscar e adicionar parceiro">
+      <button class="toggle" type="button" tabindex="-1" aria-label="Abrir lista de parceiros"><span class="chevron" aria-hidden="true"></span></button>
+      <div class="menu" id="${menuId}" role="listbox" aria-label="Parceiros disponíveis" hidden></div>
+    </div>
+    <div class="quick-form" hidden>
+      <label class="field"><span>Nome do parceiro</span><input data-quick-name maxlength="100"></label>
+      <label class="field"><span>Percentual (%)</span><input data-quick-rate type="number" min="0" max="100" step="0.01"></label>
+      <p class="form-error" role="alert" hidden style="grid-column:1/-1"></p>
+      <div class="actions"><button type="button" class="btn" data-quick-cancel>Cancelar</button><button type="button" class="btn primary" data-quick-add>Cadastrar e vincular</button></div>
+    </div>`;
+  const combo = root.querySelector(".combo");
+  const search = combo.querySelector("input");
+  const menu = combo.querySelector(".menu");
+  const toggle = combo.querySelector(".toggle");
+  const rows = root.querySelector(".partner-rows");
+  const quick = root.querySelector(".quick-form");
+  const quickName = quick.querySelector("[data-quick-name]");
+  const quickRate = quick.querySelector("[data-quick-rate]");
+  const error = quick.querySelector(".form-error");
+  let active = -1;
+
+  function formula(link) {
+    const value = getValue();
+    return value > 0 ? `${rate(link.percent)} de ${money(value)} = ${money(commission(value, link.percent))}` : "Informe o valor do negócio para estimar a comissão.";
+  }
+
+  function updateFormulas() {
+    rows.querySelectorAll("[data-formula]").forEach((element, index) => {
+      element.textContent = formula(links[index]);
+    });
+  }
+
+  function updateRows() {
+    rows.hidden = links.length === 0;
+    rows.innerHTML = links.map(link => {
+      const partner = partnerById(link.id);
+      return `<div class="partner-row" data-link="${link.id}">
+        <div class="partner-row-top"><a class="name-link" href="#parceiro/${link.id}">${escapeText(partner.name)}</a>
+        <label><input class="mono" aria-label="Percentual de ${escapeText(partner.name)} neste negócio" type="number" min="0" max="100" step="0.01" required value="${link.percent / 100}">%</label></div>
+        <p class="mono small" data-formula>${formula(link)}</p>
+        ${link.paid ? '<div class="muted small">Vínculo com pagamento registrado</div>' : '<button class="text-action" type="button" data-remove>Remover vínculo</button>'}
+        <p class="form-error" role="alert" hidden>Esse percentual deixaria a comissão devida menor que o valor já pago.</p>
+      </div>`;
+    }).join("");
+  }
+
+  function closeMenu() {
+    menu.hidden = true;
+    active = -1;
+    search.setAttribute("aria-expanded", "false");
+    search.removeAttribute("aria-activedescendant");
+    toggle.setAttribute("aria-label", "Abrir lista de parceiros");
+  }
+
+  function showMenu() {
+    const filtered = partners.filter(partner => !links.some(link => link.id === partner.id)
+      && normalize([partner.name, partner.org].join(" ")).includes(normalize(search.value)));
+    menu.innerHTML = filtered.map(partner => `<button type="button" tabindex="-1" role="option" aria-selected="false" data-partner="${partner.id}">
+      <span>${escapeText(partner.name)}</span><span class="muted mono">${rate(partner.percent)}</span></button>`).join("")
+      + '<button type="button" tabindex="-1" role="option" aria-selected="false" class="create" data-create>+ Cadastrar novo parceiro</button>';
+    [...menu.children].forEach((option, index) => { option.id = `${menuId}-${index}`; });
+    menu.hidden = false;
+    active = -1;
+    search.removeAttribute("aria-activedescendant");
+    search.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Fechar lista de parceiros");
+  }
+
+  function addPartner(partner) {
+    links.push({ id:partner.id, percent:partner.percent, paid:0 });
+    updateRows();
+    closeMenu();
+    quick.hidden = true;
+    search.value = "";
+    onChange();
+  }
+
+  function choose(option) {
+    if (option.hasAttribute("data-create")) {
+      quickName.value = search.value.trim();
+      quickRate.value = "";
+      error.hidden = true;
+      quick.hidden = false;
+      closeMenu();
+      quickName.focus();
+      return;
+    }
+    addPartner(partnerById(option.dataset.partner));
+    rows.lastElementChild.querySelector("input").focus();
+  }
+
+  function saveQuick() {
+    const name = quickName.value.trim();
+    if (!name || !quickRate.value || !quickRate.checkValidity()) {
+      error.textContent = "Informe um nome e um percentual entre 0 e 100.";
+      error.hidden = false;
+      (!name ? quickName : quickRate).focus();
+      return;
+    }
+    const existing = partners.find(partner => normalize(partner.name) === normalize(name));
+    if (existing) {
+      error.textContent = "Já existe um parceiro com esse nome. Escolha o cadastro na lista.";
+      error.hidden = false;
+      return;
+    }
+    const partner = { id:Math.max(...partners.map(item => item.id)) + 1, name, percent:cents(quickRate.value), paymentKind:"Chave PIX" };
+    partners.push(partner);
+    addPartner(partner);
+    rows.lastElementChild.querySelector("input").focus();
+    showToast("Parceiro cadastrado e vinculado.");
+  }
+
+  search.onfocus = showMenu;
+  search.oninput = showMenu;
+  toggle.onmousedown = event => event.preventDefault();
+  toggle.onclick = () => {
+    if (menu.hidden) {
+      search.focus();
+      showMenu();
+    } else closeMenu();
+  };
+  search.onkeydown = event => {
+    if (event.key === "Escape" && !menu.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeMenu();
+    }
+    if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      if (menu.hidden) showMenu();
+      const options = [...menu.children];
+      active = (active + (event.key === "ArrowDown" ? 1 : active < 0 ? 0 : -1) + options.length) % options.length;
+      options.forEach((option, index) => option.setAttribute("aria-selected", String(index === active)));
+      search.setAttribute("aria-activedescendant", options[active].id);
+      options[active].scrollIntoView({ block:"nearest" });
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      if (!menu.hidden && active >= 0) choose(menu.children[active]);
+    }
+  };
+  menu.onmousedown = event => event.preventDefault();
+  menu.onclick = event => {
+    const option = event.target.closest("button");
+    if (option) choose(option);
+  };
+  combo.onfocusout = event => { if (!combo.contains(event.relatedTarget)) closeMenu(); };
+  quick.querySelector("[data-quick-add]").onclick = saveQuick;
+  quick.querySelector("[data-quick-cancel]").onclick = () => { quick.hidden = true; search.focus(); };
+  quick.onkeydown = event => {
+    if (event.key === "Enter" && event.target.matches("input")) {
+      event.preventDefault();
+      saveQuick();
+    }
+  };
+  rows.oninput = event => {
+    const field = event.target;
+    if (field.tagName !== "INPUT") return;
+    field.setCustomValidity("");
+    const row = field.closest("[data-link]");
+    const link = links.find(item => item.id === Number(row.dataset.link));
+    const error = row.querySelector(".form-error");
+    error.hidden = true;
+    if (!field.checkValidity()) return;
+    if (link.paid && commission(getReceived(), cents(field.value)) < link.paid) {
+      error.hidden = false;
+      field.setCustomValidity(error.textContent);
+      return;
+    }
+    link.percent = cents(field.value);
+    updateFormulas();
+    onChange();
+  };
+  rows.onfocusout = event => {
+    const field = event.target;
+    if (field.tagName !== "INPUT" || field.checkValidity()) return;
+    const link = links.find(item => item.id === Number(field.closest("[data-link]").dataset.link));
+    field.value = link.percent / 100;
+    field.setCustomValidity("");
+    field.closest("[data-link]").querySelector(".form-error").hidden = true;
+  };
+  rows.onclick = event => {
+    const remove = event.target.closest("[data-remove]");
+    if (!remove) return;
+    const id = Number(remove.closest("[data-link]").dataset.link);
+    links.splice(links.findIndex(link => link.id === id), 1);
+    updateRows();
+    search.focus();
+    onChange();
+  };
+  updateRows();
+  if (openInitially) {
+    search.focus({ preventScroll:true });
+    showMenu();
+  }
+  return updateFormulas;
+}
+
+function openDealForm() {
+  const kind = location.hash === "#projetos" ? "Projeto" : "Lead";
+  const draftLinks = [];
+  const form = openDialog("Novo negócio", `<div class="fields">
+    ${inputField("client", "Cliente", "", "required maxlength=100")}
+    ${inputField("title", "O que foi pedido", "", "required maxlength=120")}
+    ${choices("kind", "Tipo de negócio", Object.keys(stages), kind)}
+    ${choices("stage", "Etapa", stages[kind], stages[kind][0])}
+    ${choices("owner", "Dono", owners, owners[0])}
+    ${inputField("value", "Valor (R$)", "", "type=number min=0 step=0.01")}
+    ${inputField("date", "Data do primeiro contato", "", "type=date")}
+    </div><div id="draft-partner" aria-labelledby="draft-partner-label"></div>`, "Criar negócio");
+  const draft = form.querySelector("#draft-partner");
+  const value = form.elements.value;
+  const update = partnerEditor(draft, draftLinks, () => value.checkValidity() ? cents(value.value) : 0, () => {}, true);
+  draft.insertAdjacentHTML("afterbegin", '<div class="label" id="draft-partner-label">Parceiros <span class="muted small">(opcional)</span></div>');
+  value.oninput = update;
+  form.elements.kind.onchange = () => {
+    const stage = stages[form.elements.kind.value];
+    form.elements.stage.value = stage[0];
+    form.querySelector("#stage-selected").textContent = stage[0];
+    form.querySelector("#stage-menu").innerHTML = choiceOptions(stage);
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    for (const field of [form.elements.client, form.elements.title]) {
+      if (!field.value.trim()) {
+        field.setCustomValidity("Preencha este campo.");
+        field.reportValidity();
+        return;
+      }
+    }
+    const data = Object.fromEntries(new FormData(form));
+    const deal = {
+      ...data, client:data.client.trim(), title:data.title.trim(),
+      id:Math.max(...deals.map(item => item.id)) + 1, value:cents(data.value), received:0,
+      otherCost:0, links:draftLinks, decision:"", note:""
+    };
+    deals.push(deal);
+    dialog.close();
+    navigate(`negocio/${deal.id}`);
+    showToast("Negócio criado.");
+  };
+  [form.elements.client, form.elements.title].forEach(field => { field.oninput = () => field.setCustomValidity(""); });
+}
+
+function finance(deal) {
+  const lines = deal.links.map(link => ({ link, ...commissionState(deal, link) }));
+  const projectedCost = sum(lines.map(item => item.projected));
+  const margin = deal.value - deal.otherCost - projectedCost;
+  return `<div class="finance-head"><h2>Financeiro</h2><button class="btn" type="button" data-edit-values>Editar valores</button></div>
+    <div class="finance-metrics">
+      <div><span class="muted small">Valor do negócio</span><strong class="mono">${money(deal.value)}</strong></div>
+      <div><span class="muted small">Recebido do cliente</span><strong class="mono">${money(deal.received)}</strong></div>
+      <div><span class="muted small">Margem projetada</span><strong class="mono">${money(margin)}</strong>
+        ${deal.value ? `<span class="muted mono small">${rate(Math.round(margin * 10000 / deal.value))}</span>` : ""}</div>
+    </div>
+    <div class="ledger"><div>Outros custos previstos</div><div class="amount mono">${money(deal.otherCost)}</div></div>
+    <div class="ledger"><strong>Comissões previstas</strong><strong class="amount mono">${money(projectedCost)}</strong></div>
+    ${lines.map(item => `<div class="ledger"><div>
+      <div class="name-link">Comissão de parceiro · ${escapeText(partnerById(item.link.id).name)}</div>
+      <div class="small muted">A pagar agora <span class="mono">${money(item.due)}</span> · Condicionada <span class="mono">${money(item.future)}</span></div>
+      ${item.paid ? `<span class="pill paid">${money(item.paid)} pagos</span>` : ""}
+      ${item.due ? `<div class="actions"><button class="btn" type="button" data-pay="${item.link.id}">Marcar como paga</button></div>` : ""}
+      </div><div class="amount mono">${money(item.projected)}</div></div>`).join("")}
+    ${lines.length ? '<p class="muted small">A margem projetada inclui a comissão prevista. Só o saldo sobre recebimentos do cliente fica disponível para pagamento.</p>' : ""}`;
+}
+
+function openValuesForm(deal) {
+  const form = openDialog("Editar valores", `<div class="fields">
+    ${inputField("value", "Valor do negócio (R$)", deal.value / 100, "type=number min=0 step=0.01 required")}
+    ${inputField("received", "Já recebido do cliente (R$)", deal.received / 100, "type=number min=0 step=0.01 required")}
+    ${inputField("otherCost", "Outros custos previstos (R$)", deal.otherCost / 100, "type=number min=0 step=0.01 required")}
+    <p class="form-error field wide" hidden role="alert"></p></div>`, "Salvar valores");
+  form.onsubmit = event => {
+    event.preventDefault();
+    const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, cents(value)]));
+    const error = form.querySelector(".form-error");
+    if (values.received > values.value) {
+      error.textContent = "O valor recebido precisa caber no valor do negócio. Atualize o valor do negócio se houver aditivo.";
+      error.hidden = false;
+      return;
+    }
+    if (values.received < deal.received && deal.links.some(link => commission(values.received, link.percent) < link.paid)) {
+      error.textContent = "O valor recebido informado deixaria uma comissão já paga acima do valor devido.";
+      error.hidden = false;
+      return;
+    }
+    Object.assign(deal, values);
+    dialog.close();
+    renderDeal(deal);
+    view.querySelector("[data-edit-values]").focus();
+    showToast("Valores e comissões atualizados.");
+  };
+}
+
+function openPaymentForm(deal, link) {
+  const { due } = commissionState(deal, link);
+  if (!due) return;
+  const form = openDialog("Registrar pagamento", `<p>Registrar <strong class="mono">${money(due)}</strong> como pagos a
+    <strong>${escapeText(partnerById(link.id).name)}</strong>?</p>`, "Confirmar pagamento");
+  form.onsubmit = event => {
+    event.preventDefault();
+    link.paid += commissionState(deal, link).due;
+    dialog.close();
+    renderDeal(deal);
+    view.querySelector("[data-edit-values]").focus();
+    showToast("Pagamento registrado.");
+  };
+}
+
+function renderDeal(deal) {
+  const section = deal.kind === "Lead" ? "leads" : "projetos";
+  view.innerHTML = `<a class="crumb" href="#${section}">← ${section === "leads" ? "Leads" : "Projetos"}</a>
+    <div class="page-head"><div><h1>${escapeText(deal.title)}</h1><p class="muted">${escapeText(deal.client)}</p></div>
+    <span class="pill ${deal.stage === "Em risco" ? "risk" : ""}">${escapeText(deal.stage)}</span></div>
+    <div class="layout business-layout"><aside class="stack">
+      <section class="panel box"><h2>Dados do negócio</h2>
+        <div class="data-line"><span class="muted">Etapa</span><span>${escapeText(deal.stage)}</span></div>
+        <div class="data-line"><span class="muted">Dono</span><span>${escapeText(deal.owner)}</span></div>
+        <div class="data-line"><span class="muted">Valor</span><span class="mono">${money(deal.value)}</span></div>
+        <div class="data-line"><span class="muted">Primeiro contato</span><span class="mono">${dateLabel(deal.date)}</span></div>
+      </section>
+      <section class="panel box"><h3>Quem decide lá dentro</h3><p class="muted small">${escapeText(deal.decision || "—")}</p></section>
+      <section class="panel box" aria-labelledby="deal-partner-title"><h3 id="deal-partner-title">Parceiros</h3><div id="deal-partner"></div></section>
+      <section class="panel box"><h3>Notas</h3><p class="muted small">${escapeText(deal.note || "—")}</p></section>
+    </aside><div class="stack">
+      <section class="panel box"><h3>Tarefas</h3><p class="muted small">Sem tarefas abertas.</p></section>
+      <section class="panel box" id="finance" aria-label="Financeiro"></section>
+      <section class="panel box"><h3>Linha do tempo</h3><p class="small muted">${deal.date ? `<span class="mono">${dateLabel(deal.date)}</span> · Primeiro contato` : "Sem eventos registrados."}</p></section>
+    </div></div>`;
+  const financial = view.querySelector("#finance");
+  function refresh() { financial.innerHTML = finance(deal); }
+  financial.onclick = event => {
+    const edit = event.target.closest("[data-edit-values]");
+    const pay = event.target.closest("[data-pay]");
+    if (edit) openValuesForm(deal);
+    if (pay) openPaymentForm(deal, deal.links.find(link => link.id === Number(pay.dataset.pay)));
+  };
+  partnerEditor(view.querySelector("#deal-partner"), deal.links, () => deal.value, refresh, false, () => deal.received);
+  refresh();
+}
+
+function projectAction(deal) {
+  if (deal.stage === "Em risco") return "Revisar próxima parcela";
+  if (deal.links.some(link => commissionState(deal, link).due)) return "Revisar comissão a pagar";
+  if (deal.stage === "Em andamento") return "Acompanhar execução";
+  return "Consultar histórico";
+}
+
+function renderDeals(kind) {
+  const rows = deals.filter(deal => deal.kind === kind);
+  const isLead = kind === "Lead";
+  const weights = { Contato:.1, Diagnóstico:.25, "Proposta enviada":.5, Negociação:.75, Perdido:0 };
+  view.innerHTML = `<div class="page-head"><div><h1>${isLead ? "Leads" : "Projetos"}</h1>
+    <p class="muted">${isLead ? "Acompanhe as oportunidades por etapa." : "Fila de ação dos projetos."}</p></div></div>
+    ${isLead ? `<div class="metrics three">${metric("Valor em jogo", money(sum(rows.filter(deal => deal.stage !== "Perdido").map(deal => deal.value))))}
+      ${metric("Previsão ponderada", money(Math.round(sum(rows.map(deal => deal.value * weights[deal.stage])))))}</div>
+      <div class="kanban">${stages.Lead.map(stage => `<section class="lane"><h3>${stage}</h3>
+        ${rows.filter(deal => deal.stage === stage).map(deal => `<a class="business-card" data-lead-card="${deal.id}" href="#negocio/${deal.id}"><strong>${escapeText(deal.title)}</strong>
+          <div class="muted small">${escapeText(deal.client)}</div><div class="small mono">${money(deal.value)}</div></a>`).join("")}
+        </section>`).join("")}</div>`
+      : `<div class="panel table-scroll"><table><thead><tr><th>Projeto</th><th>Etapa</th><th>Próxima ação</th><th class="num">Valor</th></tr></thead>
+        <tbody>${rows.map(deal => `<tr><td><a class="name-link" href="#negocio/${deal.id}">${escapeText(deal.title)}</a>
+        <div class="muted small">${escapeText(deal.client)}</div></td><td><span class="pill ${deal.stage === "Em risco" ? "risk" : ""}">${deal.stage}</span></td>
+        <td>${projectAction(deal)}</td><td class="mono num">${money(deal.value)}</td></tr>`).join("")}</tbody></table></div>`}`;
+  view.querySelectorAll("[data-lead-card]").forEach(card => {
+    card.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const deal = deals.find(item => item.id === Number(card.dataset.leadCard));
+      const form = openDialog(escapeText(deal.title), `<div class="data-line"><span class="muted">Cliente</span><span>${escapeText(deal.client)}</span></div>
+        <div class="data-line"><span class="muted">Etapa</span><span>${escapeText(deal.stage)}</span></div><div class="data-line"><span class="muted">Valor</span><span class="mono">${money(deal.value)}</span></div>`, "Abrir ficha do lead");
+      dialog.classList.add("side-dialog");
+      form.onsubmit = submit => { submit.preventDefault(); dialog.close(); navigate(`negocio/${deal.id}`); };
+    };
+  });
+}
+
+function navigate(path) {
+  if (location.hash === "#" + path) render();
+  else location.hash = path;
+}
+
+function render() {
+  if (dialog.open) dialog.close();
+  const [route, id] = location.hash.slice(1).split("/");
+  const partner = route === "parceiro" ? partnerById(id) : undefined;
+  const deal = route === "negocio" ? deals.find(item => item.id === Number(id)) : undefined;
+  const active = deal ? (deal.kind === "Lead" ? "leads" : "projetos")
+    : ["leads", "projetos"].includes(route) ? route : "parceiros";
+  document.querySelectorAll("[data-nav]").forEach(link => {
+    if (link.dataset.nav === active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (partner) renderPartner(partner);
+  else if (deal) renderDeal(deal);
+  else if (route === "leads" || route === "projetos") renderDeals(route === "leads" ? "Lead" : "Projeto");
+  else renderPartners();
+  window.scrollTo(0, 0);
+}
+
+dialog.addEventListener("close", () => { if (!dialog.open) dialog.classList.remove("side-dialog"); });
+document.querySelector("#new-deal").onclick = openDealForm;
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
