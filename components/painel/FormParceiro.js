@@ -121,6 +121,23 @@ export default function FormParceiro({ parceiro = null }) {
               </div>
             </div>
 
+            <div className="pn-dupla">
+              <div>
+                <label className="pn-rotulo" htmlFor="fp-qual">Se pessoa: nacionalidade, estado civil, profissão</label>
+                <input
+                  className="pn-entrada" id="fp-qual" name="qualificacao" autoComplete="off"
+                  placeholder={p.tem_qualificacao ? 'Em branco mantém o atual' : 'brasileira, casada, administradora'}
+                />
+              </div>
+              <div>
+                <label className="pn-rotulo" htmlFor="fp-rep">Se empresa: representante legal</label>
+                <input
+                  className="pn-entrada" id="fp-rep" name="representante" autoComplete="off"
+                  placeholder={p.tem_representante ? 'Em branco mantém o atual' : 'Nome, inscrito(a) no CPF sob o nº 000.000.000-00'}
+                />
+              </div>
+            </div>
+
             <div>
               <label className="pn-rotulo" htmlFor="fp-obs">Observações</label>
               <textarea className="pn-entrada" id="fp-obs" name="observacoes" rows={3} maxLength={500} defaultValue={p.observacoes ?? ''} />

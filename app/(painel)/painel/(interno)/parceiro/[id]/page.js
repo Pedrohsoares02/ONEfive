@@ -78,7 +78,7 @@ export default async function PaginaParceiro({ params }) {
             <p className="fc-rot">Dados protegidos</p>
             <RevelarPagamento
               parceiroId={parceiro.id} tipo={parceiro.pagamento_tipo}
-              temAlgo={Boolean(parceiro.pagamento_tipo || parceiro.tem_documento || parceiro.tem_endereco)}
+              temAlgo={Boolean(parceiro.pagamento_tipo || parceiro.tem_documento || parceiro.tem_endereco || parceiro.tem_qualificacao || parceiro.tem_representante)}
             />
           </div>
           <div className="pa-dado">

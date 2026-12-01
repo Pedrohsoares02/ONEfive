@@ -30,6 +30,8 @@ export default function RevelarPagamento({ parceiroId, tipo, temAlgo }) {
             <p className="pa-revelado">{dado.tipo === 'pix' ? 'Pix' : dado.tipo ? 'Conta' : 'Pagamento'}: {dado.dado || '—'}</p>
             <p className="pa-revelado num">CPF/CNPJ: {dado.documento ? documentoFormatado(dado.documento) : '—'}</p>
             <p className="pa-revelado">Endereço: {dado.endereco || '—'}</p>
+            {dado.qualificacao && <p className="pa-revelado">Qualificação: {dado.qualificacao}</p>}
+            {dado.representante && <p className="pa-revelado">Representante: {dado.representante}</p>}
           </>
         ) : (
           <p className="pa-pagamento num">•••• ••••</p>
