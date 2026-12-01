@@ -7,12 +7,24 @@ const LINKS = [
   { txt: 'As cinco frentes', url: '#frentes' },
   { txt: 'O programa', url: '#caminhos' },
   { txt: 'Nosso legado', url: '#legado' },
+  { txt: 'Portfólio', url: '/portfolio' },
   { txt: 'Fale com a gente', url: '#contato' },
+];
+
+// legenda do trilho de progresso: seletor, rótulo, número, cor
+const MAPA_INICIO = [
+  ['.of-hero', 'Inovação pública', '01', '#E6186F'],
+  ['#frentes', 'As cinco frentes', '02', '#1F6FB2'],
+  ['#metodologia', 'Como atuamos', '03', '#35A8DF'],
+  ['#legado', 'Nosso legado', '04', '#8E5BB5'],
+  ['#contato', 'Fale com a gente', '05', '#F0B429'],
 ];
 
 const alvo = (url) => (/^https?:\/\//i.test(url) ? { target: '_blank', rel: 'noopener' } : {});
 
-export default function Topo() {
+/* links, mapa e inicio deixam outra página (o portfólio) usar o mesmo
+   cabeçalho; sem props, é o da página inicial. */
+export default function Topo({ links = LINKS, mapa = MAPA_INICIO, inicio = '#inicio', atual = null }) {
   const marcaRef = useRef(null);
 
   // cromo da página inteira: barra fixa, trilho de progresso, menu de
@@ -35,15 +47,9 @@ export default function Topo() {
     const capN = document.getElementById('of-cap-n');
     const marca = document.getElementById('of-marca');
 
-    const MAPA = [
-      ['.of-hero', 'Inovação pública', '01', '#E6186F'],
-      ['#frentes', 'As cinco frentes', '02', '#1F6FB2'],
-      ['#metodologia', 'Como atuamos', '03', '#35A8DF'],
-      ['#legado', 'Nosso legado', '04', '#8E5BB5'],
-      ['#contato', 'Fale com a gente', '05', '#F0B429'],
-    ];
+    const MAPA = mapa;
     let CAPS = [];
-    let escuro = null;
+    let escuros = [];
     let rodape = null;
     let visto = -1;
 
@@ -102,9 +108,11 @@ export default function Topo() {
         }
       }
 
-      if (escuro) {
-        const r = escuro.getBoundingClientRect();
-        const agora = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+      if (escuros.length) {
+        const agora = escuros.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top < vh * 0.5 && r.bottom > vh * 0.5;
+        });
         if (agora !== noite) {
           noite = agora;
           raiz.classList.toggle('of-noite', agora);
@@ -130,7 +138,8 @@ export default function Topo() {
       CAPS = MAPA.map((c) => ({ el: document.querySelector(c[0]), t: c[1], n: c[2], cor: c[3] })).filter(
         (c) => c.el && c.el.offsetParent !== null
       );
-      escuro = document.querySelector('.of-final');
+      // dobras escuras: o fecho da home e as do portfólio (.of-pf-escuro)
+      escuros = [...document.querySelectorAll('.of-final, .of-pf-escuro')];
       rodape = document.querySelector('.of-rodape');
       visto = -1;
       sangra();
@@ -305,7 +314,7 @@ export default function Topo() {
     <>
       <header className="of-topo" id="of-topo">
         {LOGO_HERO ? (
-          <a className="of-topo__marca" href="#inicio" aria-label="ONEfive — início">
+          <a className="of-topo__marca" href={inicio} aria-label="ONEfive — início">
             <img
               id="of-marca"
               ref={marcaRef}
@@ -320,11 +329,12 @@ export default function Topo() {
           <span />
         )}
         <nav className="of-mono" aria-label="Seções">
-          {LINKS.map((l, i) => (
+          {links.map((l, i) => (
             <a
               key={l.url}
-              className={i < LINKS.length - 1 ? 'of-topo__some' : 'of-topo__cta'}
+              className={i < links.length - 1 ? 'of-topo__some' : 'of-topo__cta'}
               href={l.url}
+              aria-current={l.url === atual ? 'page' : undefined}
               data-alvo={l.url.replace(/^#/, '')}
               {...alvo(l.url)}
             >
@@ -345,14 +355,14 @@ export default function Topo() {
 
       <div className="of-menu" id="of-menu" hidden>
         <nav className="of-menu__lista of-mono" aria-label="Seções">
-          {LINKS.map((l, i) => (
-            <a key={l.url} href={l.url} data-alvo={l.url.replace(/^#/, '')} {...alvo(l.url)}>
+          {links.map((l, i) => (
+            <a key={l.url} href={l.url} data-alvo={l.url.replace(/^#/, '')} aria-current={l.url === atual ? 'page' : undefined} {...alvo(l.url)}>
               <i aria-hidden="true">{String(i + 1).padStart(2, '0')}</i>
               <span>{l.txt}</span>
             </a>
           ))}
           <a href="/painel">
-            <i aria-hidden="true">{String(LINKS.length + 1).padStart(2, '0')}</i>
+            <i aria-hidden="true">{String(links.length + 1).padStart(2, '0')}</i>
             <span>Entrar no painel</span>
           </a>
         </nav>
