@@ -4,6 +4,8 @@ declare nid uuid; pid uuid; n int;
 begin
   assert not has_table_privilege('anon', 'public.parceiro', 'select'), 'anon lê parceiro';
   assert not has_table_privilege('anon', 'public.negocio_parceiro', 'select'), 'anon lê vínculo';
+  assert has_table_privilege('authenticated', 'public.parceiro', 'insert'), 'time sem insert em parceiro';
+  assert has_table_privilege('authenticated', 'public.negocio_parceiro', 'insert'), 'time sem insert em vínculo';
 
   begin
     insert into public.parceiro (nome, percentual_padrao) values ('x', 101);
