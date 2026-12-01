@@ -417,25 +417,66 @@ export function Experiencias() {
   );
 }
 
+const POCKET_ETAPAS = [
+  ['Dia 1', 'Entender o desafio', 'O problema é delimitado com quem convive com ele: o que acontece, quem é afetado, o que já foi tentado e quais áreas estão envolvidas.'],
+  ['Dia 2', 'Desenhar o caminho', 'As hipóteses são priorizadas e viram um plano: o que testar primeiro, quem participa e quais decisões precisam ser tomadas.'],
+  ['Entrega', 'Rota de trabalho', 'Um documento com o problema delimitado, as áreas envolvidas e os próximos passos, pronto para a equipe seguir.'],
+];
+
+const POCKET_LEVA = ['O problema delimitado', 'As áreas envolvidas e seus papéis', 'Os próximos passos, com responsáveis'];
+
+const POCKET_ZAP = 'https://wa.me/554899533203?text=' + encodeURIComponent('Olá! Quero saber mais sobre a Imersão Pocket para o nosso órgão.');
+
 export function Pocket() {
+  const ref = useRef(null);
+  useCascata(ref, '.of-pf-etapa');
   return (
-    <Secao className="of-pf-pocket" id="imersao">
+    <Secao className="of-pf-pocket" id="imersao" motes={['--of-metodo', '--of-pessoas']}>
       <div className="of-pf-pocket__caixa of-reveal">
         <span className="of-pf-pocket__aro" aria-hidden="true" />
-        <div className="of-pf-pocket__miolo">
-          <div>
-            <div className="of-sec__eyebrow">
-              <i aria-hidden="true" />
-              <span>Imersão Pocket</span>
-              <em aria-hidden="true" />
+        <div className="of-pf-pocket__miolo" ref={ref}>
+          <div className="of-pf-pocket__topo">
+            <div>
+              <div className="of-sec__eyebrow">
+                <i aria-hidden="true" />
+                <span>Imersão Pocket · a porta de entrada</span>
+                <em aria-hidden="true" />
+              </div>
+              <h2 className="of-pf-pocket__titulo">Dois dias, 16 horas e um desafio real do órgão.</h2>
+              <p className="of-pf-pocket__intro">
+                Para quem tem um problema concreto e ainda não sabe por onde começar. Em dois dias, a equipe sai com uma rota de trabalho: o problema delimitado, as áreas envolvidas e os próximos passos.
+              </p>
             </div>
-            <h2 className="of-pf-pocket__titulo">Dois dias, 16 horas e um desafio real do órgão.</h2>
+            <div className="of-pf-pocket__fatos">
+              <div><Contador ate={2} /><span>dias de imersão</span></div>
+              <div><Contador ate={16} /><span>horas de trabalho</span></div>
+              <div><Contador ate={1} /><span>desafio real do órgão</span></div>
+            </div>
           </div>
-          <div className="of-pf-pocket__texto">
-            <p><strong>O que o órgão recebe</strong></p>
-            <p>Uma rota de trabalho com o problema delimitado, as áreas envolvidas e os próximos passos.</p>
-            <div className="of-pf-pocket__marcos num" aria-hidden="true">
-              <span>Dia 1</span><i /><span>Dia 2</span><i /><span>Rota</span>
+
+          <ol className="of-pf-etapas">
+            {POCKET_ETAPAS.map(([quando, titulo, texto], i) => (
+              <li className={'of-pf-etapa' + (i === POCKET_ETAPAS.length - 1 ? ' of-pf-etapa--fim' : '')} key={quando}>
+                <span className="of-pf-etapa__marco num">{quando}</span>
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div className="of-pf-pocket__base">
+            <div>
+              <p className="of-pf-pocket__rotulo">O órgão leva para casa</p>
+              <ul className="of-pf-pocket__leva">
+                {POCKET_LEVA.map((t) => <li key={t}>{t}</li>)}
+              </ul>
+            </div>
+            <div className="of-pf-pocket__cta">
+              <a className="of-cta-solid" href={POCKET_ZAP} target="_blank" rel="noopener">
+                <span className="of-cta-solid__points" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /></span>
+                <span className="of-cta-solid__label">Quero uma Imersão Pocket{SETA}</span>
+              </a>
+              <a className="of-cta-ghost" href="#caminhos"><span>Ver os três caminhos{SETA}</span></a>
             </div>
           </div>
         </div>

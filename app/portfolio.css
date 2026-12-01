@@ -258,33 +258,85 @@
 .of-pf-pocket { background: var(--bg-body); }
 .of-pf-pocket__caixa { position: relative; border-radius: 22px; padding: 1.5px; overflow: hidden; isolation: isolate; }
 .of-pf-pocket__aro { /* quadrado maior que a diagonal da caixa: girando, cobre a borda toda */
-    position: absolute; z-index: -1; left: 50%; top: 50%; width: 150%; aspect-ratio: 1;
+    position: absolute; z-index: -1; left: 50%; top: 50%; width: max(150%, 2600px); aspect-ratio: 1;
     background: var(--grad-five-conic); opacity: .85;
     transform: translate(-50%, -50%); animation: ofpf-gira 9s linear infinite;
 }
 @keyframes ofpf-gira { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .of-pf-pocket__miolo {
-    display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: center;
-    border-radius: 21px; background: var(--bg-canvas); padding: clamp(1.6rem, 5vw, 3.75rem);
+    display: grid; gap: clamp(2rem, 4vw, 3rem);
+    border-radius: 21px; background: #FCFBFE; padding: clamp(1.6rem, 5vw, 3.75rem);
 }
+.of-pf-pocket__topo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem 3.5rem; align-items: end; }
 .of-pf-pocket__titulo {
     margin: 0; font-family: 'Poppins', system-ui, sans-serif; font-weight: 600;
     font-size: clamp(1.9rem, 4.2vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; max-width: 16ch;
 }
-.of-pf-pocket__texto p { font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); }
-.of-pf-pocket__texto strong { color: var(--text-main); }
-.of-pf-pocket__texto p + p { margin-top: .35rem; }
-.of-pf-pocket__marcos {
-    display: flex; align-items: center; gap: .6rem; margin-top: 1.4rem;
-    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .6875rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted);
+.of-pf-pocket__intro { margin-top: 1.1rem; font-size: 1.05rem; line-height: 1.65; color: var(--text-muted); max-width: 40rem; }
+
+/* três números que contam ao aparecer */
+.of-pf-pocket__fatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.of-pf-pocket__fatos > div {
+    padding: 1rem .9rem; border-radius: 14px; background: #fff; border: 1px solid var(--border-light);
+    box-shadow: 0 14px 30px -24px rgba(42, 21, 69, .35);
 }
-.of-pf-pocket__marcos i { flex: 1; height: 1px; background: var(--border-hover); position: relative; overflow: hidden; }
-.of-pf-pocket__marcos i::after { /* pulso de luz correndo entre os marcos */
-    content: ""; position: absolute; inset: 0; width: 40%; background: var(--grad-five);
-    animation: ofpf-corre 2.8s var(--ease-soft) infinite;
+.of-pf-pocket__fatos b {
+    display: block; font-family: 'Poppins', system-ui, sans-serif; font-weight: 600;
+    font-size: clamp(2.2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -.05em;
+    background: var(--grad-five); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.of-pf-pocket__marcos i:last-of-type::after { animation-delay: 1.4s; }
-@keyframes ofpf-corre { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+.of-pf-pocket__fatos span { display: block; margin-top: .4rem; font-size: .8rem; line-height: 1.35; color: var(--text-muted); }
+
+/* linha do tempo: dia 1, dia 2, entrega, com uma luz correndo entre eles */
+.of-pf-etapas {
+    position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem;
+    padding-top: 1.6rem;
+}
+.of-pf-etapas::before { /* o trilho */
+    content: ""; position: absolute; left: 0; right: 0; top: .35rem; height: 1px; background: var(--border-hover);
+}
+.of-pf-etapas::after { /* a luz que corre o trilho */
+    content: ""; position: absolute; left: 0; top: calc(.35rem - .5px); height: 2px; width: 22%;
+    background: var(--grad-five); border-radius: 2px;
+    animation: ofpf-trilho 4.5s var(--ease-soft) infinite;
+}
+@keyframes ofpf-trilho { from { transform: translateX(-100%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { transform: translateX(460%); opacity: 0; } }
+.of-pf-etapa {
+    position: relative; padding: 1.1rem 1.1rem 1.25rem; border-radius: 14px;
+    background: #fff; border: 1px solid var(--border-light);
+    opacity: 0; transform: translateY(16px); filter: blur(5px);
+    transition: opacity .9s var(--ease-out-expo), transform .9s var(--ease-out-expo), filter .9s var(--ease-out-expo), box-shadow .4s;
+}
+.of-pf-etapa.is-in { opacity: 1; transform: none; filter: none; }
+.of-pf-etapa:hover { box-shadow: 0 20px 36px -26px rgba(42, 21, 69, .45); }
+.of-pf-etapa::before { /* o ponto no trilho */
+    content: ""; position: absolute; left: 1.1rem; top: calc(-1.25rem - 4px); width: 9px; height: 9px; border-radius: 50%;
+    background: #fff; border: 1.5px solid var(--border-hover); transition: background .5s .3s, border-color .5s .3s;
+}
+.of-pf-etapa.is-in::before { background: var(--of-pessoas); border-color: var(--of-pessoas); }
+.of-pf-etapa:nth-child(2).is-in::before { background: var(--of-processos); border-color: var(--of-processos); }
+.of-pf-etapa--fim.is-in::before { background: var(--of-metodo); border-color: var(--of-metodo); box-shadow: 0 0 0 5px rgba(240, 180, 41, .18); }
+.of-pf-etapa--fim { background: linear-gradient(160deg, #fff 40%, rgba(240, 180, 41, .12)); }
+.of-pf-etapa__marco {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted);
+}
+.of-pf-etapa h3 { margin: .45rem 0 0; font-family: 'Poppins', system-ui, sans-serif; font-weight: 600; font-size: 1.15rem; letter-spacing: -.03em; }
+.of-pf-etapa p { margin-top: .4rem; font-size: .95rem; line-height: 1.6; color: var(--text-muted); }
+
+.of-pf-pocket__base {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem;
+    padding-top: clamp(1.5rem, 3vw, 2rem); border-top: 1px solid var(--border-light);
+}
+.of-pf-pocket__rotulo {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .6875rem; letter-spacing: .2em; text-transform: uppercase; color: var(--text-muted);
+}
+.of-pf-pocket__leva { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.of-pf-pocket__leva li {
+    display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem; border-radius: 999px;
+    background: #fff; border: 1px solid var(--border-light); font-size: .9rem; font-weight: 500; color: var(--text-main);
+}
+.of-pf-pocket__leva li::before { content: "✓"; color: var(--of-processos); font-weight: 600; font-size: .85rem; }
+.of-pf-pocket__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 
 /* ---------- dobras escuras: o roxo da marca quebra o branco ----------
    Mesmo recurso da dobra "Três caminhos" da home (.of-programa): os tokens
@@ -329,7 +381,11 @@
     .of-pf-hero .of-pf-hero__grade { max-width: none; }
     .of-hero.of-pf-lamp { width: 62vw; right: -14vw; top: 4rem; }
     .of-pf-hero.is-in .of-pf-lamp { animation: ofpf-flutua 9s ease-in-out infinite; opacity: .5; }
-    .of-pf-hero__grade, .of-pf-frente__grade, .of-pf-casos, .of-pf-pocket__miolo { grid-template-columns: 1fr; }
+    .of-pf-hero__grade, .of-pf-frente__grade, .of-pf-casos, .of-pf-pocket__topo, .of-pf-etapas { grid-template-columns: 1fr; }
+    .of-pf-etapas { padding-top: 0; padding-left: 1.4rem; }
+    .of-pf-etapas::before { left: .3rem; right: auto; top: 0; bottom: 0; width: 1px; height: auto; }
+    .of-pf-etapas::after { display: none; }
+    .of-pf-etapa::before { left: calc(-1.4rem + .3rem - 4px); top: 1.4rem; }
     .of-pf-hero__lado { border-left: 0; padding-left: 0; }
     .of-pf-frente__cab { position: relative; top: 0; }
     .of-pf-caminhos { grid-template-columns: 1fr; }
@@ -344,11 +400,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .of-pf-oferta, .of-pf-caso, .of-pf-outras li { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .of-pf-oferta, .of-pf-caso, .of-pf-outras li, .of-pf-etapa { opacity: 1 !important; transform: none !important; filter: none !important; }
+    .of-pf-etapas::after { animation: none !important; display: none; }
     .of-pf-hero__regua { transform: none !important; }
     .of-hero.of-pf-lamp { animation: none !important; opacity: 1 !important; }
     .of-pf-frente__n { opacity: 1 !important; transform: none !important; }
-    .of-pf-pocket__aro, .of-pf-pocket__marcos i::after, .of-pf-frente__cab .of-sec__eyebrow i { animation: none !important; }
+    .of-pf-pocket__aro, .of-pf-frente__cab .of-sec__eyebrow i { animation: none !important; }
 }
 
 /* o botão claro da home pinta a pílula com --bg-surface, que no escuro vira
