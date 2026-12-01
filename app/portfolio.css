@@ -31,6 +31,60 @@
 .of-pf-hero__lado { border-left: 1px solid var(--border-light); padding-left: clamp(1rem, 3vw, 2.25rem); }
 .of-pf-hero__lado .of-sec__lead { margin-top: 0 !important; }
 
+/* ---------- a lâmpada pendurada ----------
+   O palco é o mesmo da home (PalcoLampada + CSS sob .of-hero). Aqui o
+   wrapper desfaz o que .of-hero tem de "dobra inteira" e vira uma peça
+   posicionada à direita, presa ao topo por um fio. */
+.of-hero.of-pf-lamp {
+    position: absolute; z-index: 1; top: 0; right: clamp(-2rem, 2vw, 3rem);
+    display: block; width: min(40vw, 600px); height: auto; min-height: 0;
+    margin: 0; background: transparent; border: 0; overflow: visible; isolation: auto;
+    --of-marca-x: 0%;
+    transform-origin: 50% 0;
+    animation: ofpf-pendulo 7s ease-in-out infinite alternate;
+    opacity: 0;
+}
+.of-pf-hero.is-in .of-pf-lamp { animation: ofpf-desce-lamp 1.6s .2s var(--ease-out-expo) forwards, ofpf-pendulo 7s 1.8s ease-in-out infinite alternate; }
+@keyframes ofpf-desce-lamp { from { opacity: 0; translate: 0 -14%; } to { opacity: 1; translate: 0 0; } }
+@keyframes ofpf-pendulo { from { rotate: -1.8deg; } to { rotate: 1.8deg; } }
+
+.of-pf-lamp__fio { /* o fio que vem do teto até o bocal */
+    position: absolute; left: 50%; top: 0; width: 1.5px; height: clamp(5rem, 13vw, 9rem); margin-left: -.75px;
+    background: linear-gradient(rgba(42, 21, 69, 0), rgba(42, 21, 69, .55) 40%, #2A1545);
+}
+.of-pf-lamp .of-hero__bg {
+    position: relative; inset: auto; overflow: visible; display: block;
+    margin-top: clamp(4.6rem, 12vw, 8.4rem);
+}
+.of-pf-lamp .of-stage { height: auto; width: 100%; aspect-ratio: 1; margin: 0; }
+/* de cabeça para baixo: o bocal fica no fio e a fumaça escorre */
+.of-pf-lamp .of-bulb__img {
+    -webkit-mask-image: radial-gradient(70% 72% at 50% 42%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(70% 72% at 50% 42%, #000 58%, transparent 100%);
+    animation: ofpf-respira-inv 16s ease-in-out infinite;
+}
+@keyframes ofpf-respira-inv {
+    0%, 100% { transform: rotate(180deg) scale(1); }
+    50%      { transform: rotate(178.8deg) scale(1.04); }
+}
+/* raios e órbitas mais contidos: aqui a lâmpada divide espaço com o texto */
+.of-pf-lamp .of-rays { opacity: .55; }
+.of-pf-lamp .of-sparks i { animation-direction: reverse; } /* fagulhas caem, em vez de subir */
+
+/* o cone de luz que desce até os caminhos */
+.of-pf-lamp__luz {
+    position: absolute; left: 50%; top: 58%; width: 150%; height: 120%; translate: -50% 0;
+    background: linear-gradient(180deg, rgba(240, 180, 41, .22), rgba(230, 24, 111, .10) 45%, rgba(31, 111, 178, 0) 100%);
+    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
+    filter: blur(24px); mix-blend-mode: multiply; pointer-events: none;
+    animation: ofpf-luz 6s ease-in-out infinite;
+}
+@keyframes ofpf-luz { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* o texto cabe à esquerda da lâmpada */
+.of-pf-hero .of-pf-hero__grade { grid-template-columns: minmax(0, 1fr); max-width: min(58%, 820px); }
+.of-pf-hero .of-pf-hero__lado { border-left: 0; padding-left: 0; }
+
 /* três caminhos */
 .of-pf-caminhos {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem;
@@ -275,6 +329,9 @@
 
 /* ---------- celular ---------- */
 @media (max-width: 960px) {
+    .of-pf-hero .of-pf-hero__grade { max-width: none; }
+    .of-hero.of-pf-lamp { width: 62vw; right: -14vw; opacity: .45; }
+    .of-pf-hero.is-in .of-pf-lamp { animation: ofpf-pendulo 7s ease-in-out infinite alternate; opacity: .45; }
     .of-pf-hero__grade, .of-pf-frente__grade, .of-pf-casos, .of-pf-pocket__miolo { grid-template-columns: 1fr; }
     .of-pf-hero__lado { border-left: 0; padding-left: 0; }
     .of-pf-frente__cab { position: relative; top: 0; }
@@ -292,6 +349,7 @@
 @media (prefers-reduced-motion: reduce) {
     .of-pf-oferta, .of-pf-caso, .of-pf-outras li { opacity: 1 !important; transform: none !important; filter: none !important; }
     .of-pf-hero__regua { transform: none !important; }
+    .of-hero.of-pf-lamp { animation: none !important; opacity: 1 !important; }
     .of-pf-frente__n { opacity: 1 !important; transform: none !important; }
     .of-pf-pocket__aro, .of-pf-pocket__marcos i::after, .of-pf-frente__cab .of-sec__eyebrow i { animation: none !important; }
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSangria, useRevealOnView } from '@/hooks/useSangria';
+import PalcoLampada from '@/components/PalcoLampada.js';
 
 /* Página /portfolio. Conteúdo: docs/do-chat/portfolio-conteudo.md (Ricardo,
    01/12/2026); desenho: docs/do-chat/portfolio-maquete.html (ChatGPT). O
@@ -120,8 +121,39 @@ const OUTRAS = [
   ['InovaCAU · Protótipo ONEfive', 'Demonstração de triagem para fiscalização digital desenvolvida para a oportunidade do CAU/SP.'],
 ];
 
+/* A lâmpada da landing, de outro jeito: pendurada por um fio, de cabeça
+   para baixo, a fumaça escorrendo em direção aos três caminhos. Balança
+   devagar e segue o mouse de leve, como o palco da home. O wrapper leva
+   .of-hero porque todo o CSS do palco mora sob essa classe. */
+function Pendente() {
+  const ref = useRef(null);
+  const palcoRef = useRef(null);
+  useEffect(() => {
+    const el = ref.current?.closest('.of-sec');
+    const palco = palcoRef.current;
+    if (!el || !palco) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(pointer: fine)').matches) return undefined;
+    const mover = (e) => {
+      const r = el.getBoundingClientRect();
+      palco.style.setProperty('--mx', (((e.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      palco.style.setProperty('--my', (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    };
+    const sair = () => { palco.style.setProperty('--mx', 0); palco.style.setProperty('--my', 0); };
+    el.addEventListener('mousemove', mover);
+    el.addEventListener('mouseleave', sair);
+    return () => { el.removeEventListener('mousemove', mover); el.removeEventListener('mouseleave', sair); };
+  }, []);
+  return (
+    <div className="of-hero of-pf-lamp" ref={ref} aria-hidden="true">
+      <span className="of-pf-lamp__fio" />
+      <span className="of-pf-lamp__luz" />
+      <PalcoLampada ref={palcoRef} />
+    </div>
+  );
+}
+
 /* Seção da landing: sangria de janela inteira + entrada "is-in". */
-function Secao({ className = '', id, children, motes = [] }) {
+function Secao({ className = '', id, children, motes = [], antes = null }) {
   const ref = useRef(null);
   useSangria(ref);
   useRevealOnView(ref);
@@ -142,6 +174,7 @@ function Secao({ className = '', id, children, motes = [] }) {
           ))}
         </div>
       )}
+      {antes}
       <div className="of-sec__inner">{children}</div>
     </section>
   );
@@ -284,7 +317,7 @@ function Frente({ f }) {
 
 export function Abertura() {
   return (
-    <Secao className="of-pf-hero" id="inicio" motes={['--of-pessoas', '--of-dados', '--of-processos']}>
+    <Secao className="of-pf-hero" id="inicio" motes={['--of-pessoas', '--of-dados', '--of-processos']} antes={<Pendente />}>
       <div className="of-pf-hero__grade">
         <div>
           <div className="of-sec__eyebrow of-reveal">
