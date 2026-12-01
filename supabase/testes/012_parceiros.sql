@@ -21,6 +21,8 @@ begin
   select count(*) into n from public.evento
    where negocio_id = nid and acao in ('Parceiro vinculado', 'Percentual do parceiro alterado', 'Comissão paga');
   assert n = 3, n || ' eventos de parceiro, esperava 3';
+  select count(*) into n from public.evento where negocio_id = nid and acao = 'Custo lançado';
+  assert n = 0, 'pagamento de comissão gerou também "Custo lançado"';
 
   begin
     delete from public.parceiro where id = pid;
