@@ -12,7 +12,7 @@ import { criarLancamento, apagarLancamento, receberLancamento } from '@/lib/lanc
 import { criarContato, salvarCampoContato, apagarContato } from '@/lib/contatos.js';
 import {
   criarParceiro, salvarParceiro, revelarPagamento, vincularParceiro,
-  mudarPercentual, desvincularParceiro, pagarComissao,
+  mudarPercentual, desvincularParceiro, pagarComissao, apagarParceiro,
 } from '@/lib/parceiros.js';
 import { percentualDeTexto } from '@/lib/comissao.js';
 import { enviarContrato, pdfDoContrato } from '@/lib/contratos.js';
@@ -172,4 +172,8 @@ export async function previaContratoAcao(parceiroId) {
 
 export async function enviarContratoAcao(parceiroId) {
   return executar((c) => enviarContrato(c, parceiroId));
+}
+
+export async function apagarParceiroAcao(parceiroId) {
+  return executar((c) => apagarParceiro(c, parceiroId));
 }

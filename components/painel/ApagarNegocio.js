@@ -8,7 +8,9 @@ import { apagarNegocioAcao } from '@/app/(painel)/painel/acoes.js';
 /* Apagar não tem volta e leva junto tarefas, lançamentos e histórico, então
    pede confirmação no próprio botão: um clique arma, o segundo apaga. Sem
    janela do navegador, que trava a página enquanto estiver aberta. */
-export default function ApagarNegocio({ negocioId, titulo, voltarPara }) {
+/* `acao` e `pergunta` deixam o mesmo botão servir ao parceiro: a ação de
+   servidor chega como prop, já com o id amarrado. */
+export default function ApagarNegocio({ negocioId, titulo, voltarPara, acao, pergunta }) {
   const [armado, definirArmado] = useState(false);
   const [apagando, definirApagando] = useState(false);
   const [erro, definirErro] = useState(null);
@@ -16,7 +18,7 @@ export default function ApagarNegocio({ negocioId, titulo, voltarPara }) {
 
   async function apagar() {
     definirApagando(true);
-    const r = await apagarNegocioAcao(negocioId);
+    const r = await (acao ? acao() : apagarNegocioAcao(negocioId));
     if (r?.erro) {
       definirErro(r.erro);
       definirApagando(false);
@@ -41,7 +43,7 @@ export default function ApagarNegocio({ negocioId, titulo, voltarPara }) {
   return (
     <span className="pn-confirma" role="group" aria-label={'Apagar ' + titulo}>
       <span className="pn-confirma__texto">
-        Apagar <strong>{titulo}</strong> e tudo que está nele? Não tem volta.
+        {pergunta ?? <>Apagar <strong>{titulo}</strong> e tudo que está nele? Não tem volta.</>}
       </span>
       <button className="pn-acao pn-acao--leve" type="button" onClick={() => definirArmado(false)}>
         Cancelar
