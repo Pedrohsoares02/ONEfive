@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Portfólio da ONEfive: Cultura de Inovação, Inovação Fechada e Inovação Aberta para órgãos públicos.">
+<title>Portfólio · ONEfive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --text-main:#2a1545; --text-muted:#6b6280; --text-light:#a9a2b8;
+  --bg-body:#fff; --bg-canvas:#fafafc; --bg-surface:#f4f2f7;
+  --border-light:#e7e3ee; --border-hover:#cfc7dc;
+  --pink:#e6186f; --blue:#1f6fb2; --cyan:#35a8df; --purple:#8e5bb5; --gold:#f0b429;
+  --brand:linear-gradient(90deg,#e6186f 0%,#8e5bb5 28%,#1f6fb2 55%,#35a8df 78%,#f0b429 100%);
+  --heading:Poppins,Inter,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --header-height:80px;
+}
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--header-height) + 16px); }
+body { margin:0; padding-top:var(--header-height); background:var(--bg-body); color:var(--text-main); font:400 1.0625rem/1.7 Inter,system-ui,sans-serif; }
+h1,h2,h3,h4,p,dl,dd,ol,ul { margin:0; }
+h1,h2,h3,h4 { font-family:var(--heading); line-height:1.13; font-weight:600; letter-spacing:-.04em; }
+a { color:inherit; }
+button { font:inherit; }
+:focus-visible { outline:2px solid var(--blue); outline-offset:5px; }
+.wrap { width:min(1170px,calc(100% - 80px)); margin-inline:auto; }
+.label { font:500 .6875rem/1.5 var(--mono); letter-spacing:.21em; text-transform:uppercase; }
+.kicker { display:flex; align-items:center; gap:.7rem; color:var(--text-muted); }
+.kicker::before { content:""; width:7px; height:7px; background:var(--accent,var(--pink)); border-radius:50%; flex:none; }
+.kicker::after { content:""; width:3rem; height:1px; background:var(--brand); flex:none; }
+.skip { position:fixed; z-index:10; top:.5rem; left:.5rem; padding:.5rem .8rem; background:white; transform:translateY(-150%); }
+.skip:focus { transform:none; }
+.site-header { height:var(--header-height); position:fixed; inset:0 0 auto; z-index:5; background:white; border-bottom:1px solid var(--border-light); }
+.header-row { width:min(1120px,calc(100% - 80px)); height:100%; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:1.3rem; }
+.logo { display:inline-grid; gap:5px; flex:none; text-decoration:none; line-height:1; }
+.logo i { width:15px; height:3px; display:block; border-radius:3px; background:var(--swatch); }
+.logo-bars { display:flex; gap:2px; margin-left:2px; }
+.wordmark { font:400 1.75rem/1 var(--heading); letter-spacing:-.085em; }
+.wordmark strong { font-weight:700; }
+.site-nav { display:flex; align-items:center; gap:clamp(.7rem,1.8vw,1.65rem); }
+.site-nav a,.mobile-nav a { text-decoration:none; white-space:nowrap; }
+.site-nav a:hover,.site-nav [aria-current="page"] { text-decoration:underline; text-underline-offset:7px; text-decoration-color:var(--pink); }
+.nav-enter { border:1px solid var(--border-hover); border-radius:999px; padding:.65rem .9rem; }
+.nav-contact { color:#a8134e; }
+.mobile-menu { display:none; }
+.button { display:inline-flex; align-items:center; justify-content:center; gap:.85rem; min-height:49px; border:1px solid var(--border-hover); border-radius:999px; padding:.63rem 1.06rem; text-decoration:none; font-size:.88rem; font-weight:600; line-height:1.25; color:var(--text-main); background:white; transition:border-color .2s,background .2s; }
+.button:hover { background:var(--bg-surface); }
+.button.primary { color:white; background:var(--text-main); border-color:var(--text-main); }
+.button.primary:hover { background:#402260; border-color:#402260; }
+.button span { font-size:1rem; }
+.hero { padding:clamp(3.2rem,7vw,7rem) 0 clamp(2.5rem,5.3vw,4.5rem); background:var(--bg-body); }
+.hero-layout { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr); gap:clamp(1.45rem,6.5vw,6rem); align-items:end; }
+.hero h1 { margin-top:1.15rem; max-width:13ch; font-size:clamp(3.1rem,6.8vw,6rem); letter-spacing:-.053em; line-height:1.01; }
+.hero h1 span { display:block; color:var(--text-muted); }
+.hero-rule { width:clamp(60px,15vw,140px); height:2px; margin-top:1.65rem; background:var(--brand); }
+.hero-copy { border-left:1px solid var(--border-light); padding-left:clamp(1rem,3vw,2rem); }
+.hero-copy p { color:var(--text-muted); max-width:33rem; font-size:1.125rem; }
+.actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.25rem; }
+.path-section { background:var(--bg-canvas); padding:1.25rem 0; border-block:1px solid var(--border-light); }
+.paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+.cultura { --accent:var(--pink); }
+.fechada { --accent:var(--purple); }
+.aberta { --accent:var(--blue); }
+.path { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.68rem; padding:1.05rem 1rem; border:1px solid var(--border-light); border-top:2px solid var(--accent); border-radius:8px; background:white; text-decoration:none; transition:background .2s,border-color .2s; }
+.path:hover { background:var(--bg-surface); border-color:var(--accent); }
+.path h2 { font-size:1.025rem; line-height:1.3; letter-spacing:-.035em; }
+.path p { margin-top:.4rem; font-size:.935rem; line-height:1.5; color:var(--text-muted); }
+.path-number { margin-top:.12rem; color:var(--text-muted); }
+.path-arrow { color:var(--text-muted); font-size:1.1rem; line-height:1; }
+.subtitle { display:block; margin-top:.15rem; font-size:.78rem; color:var(--text-muted); line-height:1.4; }
+.front { padding-block:clamp(3.45rem,7vw,6.6rem); border-bottom:1px solid var(--border-light); }
+.front.fechada { background:var(--bg-canvas); }
+.front-grid { display:grid; grid-template-columns:minmax(0,.78fr) minmax(0,1.45fr); gap:clamp(2rem,6.6vw,6rem); align-items:start; }
+.front h2,.experience h2,.pocket h2,.contact h2 { margin-top:.65rem; font-size:clamp(2rem,4.75vw,4rem); line-height:1.04; }
+.front-subtitle { margin-top:.65rem; color:var(--text-muted); font-size:1rem; font-weight:600; }
+.lead { margin-top:1.1rem; font-weight:600; }
+.front-copy { margin-top:.7rem; color:var(--text-muted); }
+.offers { border-top:2px solid var(--accent); }
+.offer { min-width:0; padding:1.08rem 0; border-bottom:1px solid var(--border-light); }
+.offer h3 { font-size:clamp(1.05rem,1.6vw,1.24rem); }
+.offer .delivery { margin-top:.6rem; color:var(--text-muted); }
+.offer .when { margin-top:.25rem; color:var(--text-muted); font-size:.875rem; line-height:1.5; }
+:is(.front.fechada,.front.aberta) .offer { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.28fr); gap:.55rem 1.2rem; }
+:is(.front.fechada,.front.aberta) .offer .delivery { margin:0; }
+details summary { cursor:pointer; }
+.workshop { margin-top:.85rem; }
+.workshop summary,.more summary { font-size:.91rem; line-height:1.35; }
+.workshop summary::marker,.more summary::marker { content:""; }
+summary::-webkit-details-marker { display:none; }
+.workshop summary::after,.more summary::after { content:"+"; margin-left:.55rem; font-weight:500; }
+.workshop[open] summary::after,.more[open] summary::after { content:"−"; }
+.workshop summary { width:fit-content; padding:.46rem .8rem; border:1px solid var(--border-hover); border-radius:999px; font-weight:600; }
+.workshop summary:hover,.more summary:hover { background:var(--bg-surface); }
+.topic-list { display:grid; gap:.7rem; margin-top:.8rem; }
+.topic-list article { padding:.85rem 1rem; border-left:2px solid var(--border-hover); background:var(--bg-canvas); }
+.topic-list h4 { font-size:1rem; }
+.topic-list p { margin-top:.27rem; font-size:.95rem; }
+.topic-list strong { color:var(--text-main); }
+.experience { padding-block:clamp(3.5rem,7vw,6rem); background:var(--bg-surface); border-bottom:1px solid var(--border-light); }
+.case-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,1fr); gap:.8rem; margin-top:1.6rem; align-items:stretch; }
+.case { min-width:0; border:1px solid var(--border-light); border-radius:12px; padding:clamp(1rem,2.4vw,1.6rem); background:white; }
+.case-feature { border-top:2px solid var(--purple); }
+.case .label { color:var(--text-muted); letter-spacing:.14em; }
+.case h3 { margin-top:.5rem; font-size:1.36rem; }
+.case dl { display:grid; gap:.75rem; margin-top:1rem; }
+.case dl>div { border-top:1px solid var(--border-light); padding-top:.55rem; }
+.case dt { font-size:.87rem; font-weight:600; }
+.case dd { color:var(--text-muted); font-size:.95rem; line-height:1.59; }
+.case .source { font-size:.78rem; line-height:1.4; margin-top:.55rem; color:var(--text-muted); }
+.more { margin-top:1rem; }
+.more summary { width:fit-content; padding:.6rem .95rem; font-weight:600; background:white; border:1px solid var(--border-hover); border-radius:999px; }
+.other-cases { list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.7rem; margin-top:1.15rem; }
+.other-cases li { padding:.65rem 0; border-top:1px solid var(--border-hover); }
+.other-cases h3 { font-size:1rem; }
+.other-cases p { color:var(--text-muted); font-size:.925rem; margin-top:.3rem; }
+.pocket { background:white; padding-block:clamp(3.3rem,7vw,6rem); }
+.pocket-box { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:1.75rem 3rem; position:relative; padding:clamp(1.3rem,4.8vw,3.4rem); background:var(--bg-canvas); border:1px solid var(--border-light); border-radius:15px; }
+.pocket-box::before { content:""; position:absolute; top:0; height:2px; left:clamp(1.3rem,4.8vw,3.4rem); width:6rem; background:var(--brand); }
+.pocket-box h2 { font-size:clamp(2rem,4.4vw,3.4rem); }
+.pocket-copy { color:var(--text-muted); }
+.pocket-copy strong { color:var(--text-main); }
+.contact { padding-block:clamp(3.25rem,7vw,6rem); background:var(--text-main); color:#fff; text-align:center; }
+.contact h2 { margin:0 auto; max-width:18ch; }
+.contact p { margin-top:1rem; color:#f0eaf5; }
+.contact .button { margin-top:1.2rem; }
+.site-footer { position:relative; background:#160f23; color:#e0d7e9; padding-block:2.4rem; }
+.site-footer::before { content:""; position:absolute; inset:0 0 auto; height:1px; background:var(--brand); }
+.footer-row { width:min(1120px,calc(100% - 80px)); margin:auto; display:flex; justify-content:space-between; gap:.65rem 1.65rem; flex-wrap:wrap; }
+.site-footer a { text-decoration:none; }
+.site-footer a:hover { text-decoration:underline; }
+.entering { opacity:.01; transform:translateY(15px); }
+.entered { opacity:1; transform:none; transition:opacity .55s var(--ease),transform .55s var(--ease); }
+@media(max-width:960px) {
+  .wrap,.header-row,.footer-row { width:calc(100% - 48px); }
+  .hero-layout,.front-grid { gap:1.45rem; }
+  .site-nav { gap:.85rem; }
+  .site-nav .label { letter-spacing:.14em; }
+}
+@media(max-width:820px) {
+  :root { --header-height:68px; }
+  .wrap,.header-row,.footer-row { width:calc(100% - 36px); }
+  .site-nav { display:none; }
+  .mobile-menu { display:block; }
+  .mobile-menu summary { border:1px solid var(--border-hover); padding:.54rem .85rem; border-radius:999px; }
+  .mobile-nav { position:absolute; inset:100% 0 auto; background:white; border-bottom:1px solid var(--border-light); padding:.5rem 18px; display:grid; max-height:calc(100dvh - var(--header-height)); overflow:auto; }
+  .mobile-nav a { padding:.78rem .4rem; border-bottom:1px solid var(--border-light); display:flex; gap:.7rem; }
+  .mobile-nav a:last-child { border:0; }
+  .mobile-nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:5px; text-decoration-color:var(--pink); }
+  .mobile-nav span { color:var(--text-muted); }
+  .hero-layout,.front-grid,.case-grid,.pocket-box { grid-template-columns:1fr; }
+  .hero h1 { font-size:clamp(2.65rem,9.65vw,4.5rem); }
+  .hero-copy { padding-left:0; border:0; }
+  .hero-rule { margin-top:1rem; }
+  .paths { gap:.55rem; }
+  .path { grid-template-columns:minmax(0,1fr) auto; gap:.22rem .5rem; }
+  .path-number { grid-row:1; grid-column:1/-1; }
+  :is(.front.fechada,.front.aberta) .offer { grid-template-columns:1fr; gap:.3rem; }
+}
+@media(max-width:500px) {
+  .paths,.other-cases { grid-template-columns:1fr; }
+  .path { grid-template-columns:auto minmax(0,1fr) auto; gap:.65rem; }
+  .path-number { grid-area:auto; }
+  .actions { gap:.55rem; }
+  .button { min-height:46px; padding-inline:.85rem; }
+  .front-copy,.hero-copy p { font-size:1.0625rem; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .entering,.entered { opacity:1; transform:none; transition:none; } }
+</style>
+</head>
+<body id="topo">
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="site-header"><div class="header-row">
+  <a class="logo" aria-label="ONEfive, início" href="https://onefive-br.vercel.app/#inicio">
+    <span class="logo-bars" aria-hidden="true"><i style="--swatch:var(--pink)"></i><i style="--swatch:var(--blue)"></i><i style="--swatch:var(--cyan)"></i><i style="--swatch:var(--purple)"></i><i style="--swatch:var(--gold)"></i></span>
+    <span class="wordmark"><strong>ONE</strong>five</span>
+  </a>
+  <nav class="site-nav" aria-label="Menu principal">
+    <a class="label" href="https://onefive-br.vercel.app/#frentes">As cinco frentes</a>
+    <a class="label" href="https://onefive-br.vercel.app/#caminhos">O programa</a>
+    <a class="label" href="https://onefive-br.vercel.app/#legado">Nosso legado</a>
+    <a class="label" aria-current="page" href="#topo">Portfólio</a>
+    <a class="label nav-contact" href="#contato">Fale com a gente</a>
+    <a class="label nav-enter" href="https://onefive-br.vercel.app/painel">Entrar</a>
+  </nav>
+  <details class="mobile-menu">
+    <summary class="label">Menu</summary>
+    <nav class="mobile-nav" aria-label="Menu principal">
+      <a class="label" href="https://onefive-br.vercel.app/#frentes"><span>01</span> As cinco frentes</a>
+      <a class="label" href="https://onefive-br.vercel.app/#caminhos"><span>02</span> O programa</a>
+      <a class="label" href="https://onefive-br.vercel.app/#legado"><span>03</span> Nosso legado</a>
+      <a class="label" aria-current="page" href="#topo"><span>04</span> Portfólio</a>
+      <a class="label nav-contact" href="#contato"><span>05</span> Fale com a gente</a>
+      <a class="label" href="https://onefive-br.vercel.app/painel"><span>06</span> Entrar</a>
+    </nav>
+  </details>
+</div></header>
+<main id="conteudo">
+  <section class="hero" aria-labelledby="title"><div class="wrap hero-layout">
+    <div><p class="label kicker">Portfólio</p><h1 id="title">Inovação pública <span>aplicada a desafios reais</span></h1><div class="hero-rule" aria-hidden="true"></div></div>
+    <div class="hero-copy">
+      <p>Ajudamos órgãos públicos a desenvolver equipes, melhorar serviços e testar soluções para problemas que afetam a rotina dos servidores e a vida dos cidadãos.</p>
+      <div class="actions"><a href="#caminhos" class="button primary">Explorar o portfólio <span aria-hidden="true">→</span></a><a href="#contato" class="button">Conversar sobre um desafio <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div></section>
+  <nav class="path-section" id="caminhos" aria-label="Três caminhos de inovação"><div class="wrap paths">
+<a class="path cultura" href="#cultura"><span class="path-number label">01</span><div><h2>Cultura de Inovação</h2><p>Quero preparar servidores e lideranças para inovar na rotina.</p></div><span class="path-arrow" aria-hidden="true">↗</span></a>
+<a class="path fechada" href="#fechada"><span class="path-number label">02</span><div><h2>Inovação Fechada</h2><span class="subtitle">Melhoria de dentro para fora</span><p>Tenho um serviço ou processo que nossas equipes precisam melhorar.</p></div><span class="path-arrow" aria-hidden="true">↗</span></a>
+<a class="path aberta" href="#aberta"><span class="path-number label">03</span><div><h2>Inovação Aberta</h2><p>Tenho um desafio que exige tecnologia, pesquisa ou competências externas.</p></div><span class="path-arrow" aria-hidden="true">↗</span></a>
+  </div></nav>
+<section id="cultura" class="front cultura" aria-labelledby="cultura-title"><div class="wrap front-grid"><header class="front-head" data-reveal><p class="label kicker">Caminho 01</p><h2 id="cultura-title">Cultura de Inovação</h2><p class="lead">Desenvolva equipes que reconhecem problemas, questionam rotinas e testam melhorias com responsabilidade.</p><p class="front-copy">O diagnóstico investiga o que acontece no trabalho. Um servidor consegue propor uma melhoria? A chefia abre espaço para um teste? As áreas compartilham aprendizados? Essas respostas mostram onde trabalhar competências, onde ajustar rotinas de gestão e onde criar conexões entre equipes.</p></header><div class="offers" aria-label="Ofertas de Cultura de Inovação" data-reveal><article class="offer"><div class="offer-title"><h3>Diagnóstico da Cultura de Inovação</h3><p class="when">Quando a gestão precisa entender o que facilita ou trava a inovação.</p></div><p class="delivery">Escuta de servidores e lideranças, leitura de percepções, comportamentos, competências e barreiras e análise das práticas existentes. Entrega um mapa da cultura atual e prioridades de evolução.</p></article>
+<article class="offer"><div class="offer-title"><h3>Letramento e onboarding</h3><p class="when">Quando servidores precisam de uma base comum para começar a inovar.</p></div><p class="delivery">A jornada Expandir, Conectar e Realizar introduz inovação pública com situações do cotidiano do órgão. Os participantes saem com um vocabulário comum e aplicam o que aprenderam a um desafio real.</p></article>
+<article class="offer"><div class="offer-title"><h3>Workshops e trilhas de competências</h3><p class="when">Quando equipes precisam praticar competências em situações de trabalho.</p></div><p class="delivery">Oficinas sob medida para servidores, equipes técnicas ou lideranças. Cada encontro termina com algo que pode ser usado no trabalho, como um mapa de jornada, uma hipótese ou um plano de teste.</p><details class="workshop"><summary>Ver temas das oficinas</summary><div class="topic-list"><article><h4>Mentalidades e protagonismo</h4><p>Curiosidade, mentalidade de crescimento, criatividade, pensamento crítico, adaptabilidade e coragem para propor mudanças</p><p><strong>Aplicação prática</strong> Formular perguntas melhores sobre um problema recorrente e identificar uma ação ao alcance da equipe.</p></article>
+<article><h4>Colaboração e comunicação</h4><p>Escuta ativa, facilitação, cocriação, feedback, negociação entre áreas e comunicação de propostas</p><p><strong>Aplicação prática</strong> Conduzir uma sessão de trabalho entre setores e sair com decisões registradas.</p></article>
+<article><h4>Experiência do cidadão</h4><p>Entrevistas, observação do atendimento, jornada do usuário, acessibilidade e linguagem simples</p><p><strong>Aplicação prática</strong> Identificar uma etapa que gera retorno ao balcão, abandono ou dúvidas e redesenhá-la.</p></article>
+<article><h4>Processos e desburocratização</h4><p>Mapeamento de fluxo, análise de causas, retrabalho, passagens entre setores e priorização</p><p><strong>Aplicação prática</strong> Localizar onde a demanda para e propor um novo fluxo com responsabilidades definidas.</p></article>
+<article><h4>Experimentação e aprendizado</h4><p>Design Thinking, Lean Startup, hipóteses, prototipagem, testes com usuários e critérios de sucesso</p><p><strong>Aplicação prática</strong> Planejar um teste curto com linha de base e critério para avançar, ajustar ou encerrar.</p></article>
+<article><h4>Dados, tecnologia e IA</h4><p>Letramento em dados, indicadores, automação, uso responsável de IA e avaliação de resultados</p><p><strong>Aplicação prática</strong> Identificar uma tarefa adequada para automação ou IA e definir como avaliar a qualidade da saída.</p></article>
+<article><h4>Liderança e gestão da mudança</h4><p>Patrocínio executivo, autonomia, segurança psicológica, adoção de novas rotinas e continuidade</p><p><strong>Aplicação prática</strong> Definir quem autoriza o teste, quem acompanha os resultados e quem assume a solução se ela funcionar.</p></article></div></details></article>
+<article class="offer"><div class="offer-title"><h3>Lideranças para a inovação</h3><p class="when">Quando lideranças precisam criar espaço para testar melhorias.</p></div><p class="delivery">Trabalha como priorizar desafios, delegar decisões, abrir espaço para experimentos e acompanhar o que a equipe aprendeu. Entrega acordos de atuação e uma rotina de acompanhamento.</p></article>
+<article class="offer"><div class="offer-title"><h3>Redes e ambientes de inovação</h3><p class="when">Quando a área de inovação precisa articular pontos focais nas secretarias.</p></div><p class="delivery">Estrutura como a área central de inovação e os pontos focais das secretarias trabalham juntos. Entrega papéis, critérios para encaminhar desafios, calendário de encontros e plano de ativação da rede.</p></article></div></div></section>
+<section id="fechada" class="front fechada" aria-labelledby="fechada-title"><div class="wrap front-grid"><header class="front-head" data-reveal><p class="label kicker">Caminho 02</p><h2 id="fechada-title">Inovação Fechada</h2><p class="front-subtitle">Melhoria de dentro para fora</p><p class="lead">Melhore serviços e processos com quem conhece o problema por dentro.</p><p class="front-copy">Aqui entram os desafios que podem avançar com as equipes, os dados e a estrutura do próprio órgão. A oferta cobre desde repensar um fluxo simples até desenvolver e testar um produto digital.</p></header><div class="offers" aria-label="Ofertas de Inovação Fechada" data-reveal><article class="offer"><div class="offer-title"><h3>Programa de Intraempreendedorismo</h3><p class="when">Quando servidores identificam desafios na própria rotina.</p></div><p class="delivery">Seleção de desafios trazidos por servidores, formação aplicada, mentoria, protótipos, testes com usuários e plano de continuidade com as áreas responsáveis.</p></article>
+<article class="offer"><div class="offer-title"><h3>Ambiente Integrado de Inovação Pública</h3><p class="when">Quando o mesmo problema envolve várias secretarias.</p></div><p class="delivery">Secretarias que compartilham um problema desenham juntas o fluxo, definem responsabilidades e testam uma resposta comum. É o formato para desafios como eventos públicos, que envolvem vários órgãos e etapas.</p></article>
+<article class="offer"><div class="offer-title"><h3>Serviços Públicos Centrados no Cidadão</h3><p class="when">Quando uma etapa, exigência ou canal dificulta o atendimento.</p></div><p class="delivery">Redesenho de jornadas, formulários, exigências, canais e fluxos de atendimento. A melhoria pode ser medida por tempo de resposta, retrabalho, retornos do cidadão ou conclusão do atendimento.</p></article>
+<article class="offer"><div class="offer-title"><h3>Experimentação e validação</h3><p class="when">Quando é preciso testar uma hipótese antes de incorporá-la à rotina.</p></div><p class="delivery">Linha de base, hipóteses, protótipo ou MVP, teste em escala reduzida e decisão por evidência. A entrega indica o que vale incorporar à rotina e o que ainda precisa mudar.</p></article>
+<article class="offer"><div class="offer-title"><h3>Projetos especiais de transformação digital</h3><p class="when">Quando uma decisão ou rotina depende de melhorar o uso de tecnologia e dados.</p></div><p class="delivery">Prototipagem de sistemas, integração de bases, automação, painéis gerenciais e inteligência territorial. O escopo parte da decisão ou da rotina que a ferramenta precisa melhorar.</p></article>
+<article class="offer"><div class="offer-title"><h3>Futuros e prospectiva estratégica</h3><p class="when">Quando decisões de hoje precisam considerar mudanças futuras em serviços ou políticas.</p></div><p class="delivery">Análise de tendências, cenários e impactos sobre um serviço ou política pública. Entrega prioridades para preparar o órgão e hipóteses que podem ser testadas desde já.</p></article></div></div></section>
+<section id="aberta" class="front aberta" aria-labelledby="aberta-title"><div class="wrap front-grid"><header class="front-head" data-reveal><p class="label kicker">Caminho 03</p><h2 id="aberta-title">Inovação Aberta</h2><p class="lead">Conecte um desafio público a quem tem capacidade de desenvolver ou testar uma solução.</p><p class="front-copy">O trabalho começa pela formulação do desafio e pelo resultado que o órgão precisa alcançar. A partir daí, a ONEfive pode apoiar o diálogo com o ecossistema, o desenho do programa e a estruturação de testes e contratações com as áreas técnicas, jurídicas e de compras do órgão.</p></header><div class="offers" aria-label="Ofertas de Inovação Aberta" data-reveal><article class="offer"><div class="offer-title"><h3>Preparação institucional e normativa</h3><p class="when">Quando o órgão precisa se preparar para operar a inovação aberta.</p></div><p class="delivery">Diagnóstico de maturidade, leitura das normas e dos fluxos internos, papéis das áreas envolvidas e plano de preparação para operar a inovação aberta.</p></article>
+<article class="offer"><div class="offer-title"><h3>Estruturação de programas e desafios</h3><p class="when">Quando há problemas a priorizar ou um programa a estruturar.</p></div><p class="delivery">Carteira priorizada de problemas, enunciados de desafios, regras de participação, critérios de seleção, etapas e governança do programa.</p></article>
+<article class="offer"><div class="offer-title"><h3>Conexão com startups, empresas e ICTs</h3><p class="when">Quando é preciso entender o que o ecossistema pode oferecer.</p></div><p class="delivery">Mapeamento de capacidades no ecossistema, diálogo com potenciais participantes e registro do que o mercado e as instituições de pesquisa podem oferecer para cada desafio.</p></article>
+<article class="offer"><div class="offer-title"><h3>Compras públicas de soluções inovadoras</h3><p class="when">Quando a contratação exige critérios técnicos e um plano de testes.</p></div><p class="delivery">Apoio à avaliação do instrumento, à definição dos critérios técnicos e à preparação dos documentos e do plano de testes. O CPSI é uma das ofertas a detalhar nessa página.</p></article>
+<article class="offer"><div class="offer-title"><h3>Sandbox regulatório e ambientes experimentais</h3><p class="when">Quando a solução precisa ser testada em condições controladas.</p></div><p class="delivery">Desenho do ambiente de teste, com critérios de entrada, limites, responsabilidades, indicadores e regras de acompanhamento e encerramento.</p></article>
+<article class="offer"><div class="offer-title"><h3>Prova de conceito e continuidade</h3><p class="when">Quando o órgão precisa decidir se uma solução testada deve continuar ou ganhar escala.</p></div><p class="delivery">Plano de teste em ambiente real, linha de base, metas, acompanhamento e relatório para fundamentar a decisão sobre continuidade ou escala.</p></article>
+<article class="offer"><div class="offer-title"><h3>Governança de dados, software e propriedade intelectual</h3><p class="when">Quando parceiros precisam acordar como usar dados, software ou propriedade intelectual.</p></div><p class="delivery">Organização dos pontos que precisam ser acordados em projetos colaborativos, como acesso a dados, titularidade, licenciamento, reutilização e continuidade da solução.</p></article></div></div></section>
+  <section class="experience" id="experiencias" aria-labelledby="experiencias-title"><div class="wrap" data-reveal>
+    <h2 id="experiencias-title">Experiências em destaque</h2>
+    <div class="case-grid">
+      <article class="case">
+        <p class="label">Produto idealizado por Ricardo</p><h3>GIO · Gestão Inteligente de Obras</h3>
+        <dl>
+          <div><dt>Desafio</dt><dd>Acompanhar o avanço físico e apoiar decisões sobre cronograma e produtividade.</dd></div>
+          <div><dt>Quem conduziu</dt><dd>Ricardo, a partir da experiência com gestão de obras.</dd></div>
+          <div><dt>O que foi desenvolvido</dt><dd>Relatórios e painéis alimentados pelos registros de campo do Relatório Diário de Obras.</dd></div>
+          <div><dt>Resultado</dt><dd>Os painéis apoiam o acompanhamento físico. Indicadores de impacto a confirmar.</dd></div>
+        </dl>
+      </article>
+      <article class="case case-feature">
+        <p class="label">Programa municipal</p><h3>Join.In</h3>
+        <dl>
+          <div><dt>Desafio</dt><dd>Formar servidores e aplicar o método aos desafios reais do órgão.</dd></div>
+          <div><dt>Quem conduziu</dt><dd>Prefeitura de Joinville.</dd></div>
+          <div><dt>O que foi desenvolvido</dt><dd>Um programa municipal de intraempreendedorismo que conecta cultura, formação e execução.</dd></div>
+          <div><dt>Resultado</dt><dd>84 desafios inscritos, mais de 100 servidores capacitados e 23 desafios em andamento.</dd></div>
+        </dl>
+        <p class="source">Fonte: balanço de 2026 informado por Ricardo.</p>
+      </article>
+      <article class="case">
+        <p class="label">Serviço ao cidadão · Saúde</p><h3>Conferência de sessões de fisioterapia</h3>
+        <dl>
+          <div><dt>Desafio</dt><dd>Conferir as sessões de fisioterapia prestadas aos cidadãos.</dd></div>
+          <div><dt>Quem conduziu</dt><dd>A confirmar.</dd></div>
+          <div><dt>O que foi desenvolvido</dt><dd>Descrição da entrega a confirmar.</dd></div>
+          <div><dt>Resultado</dt><dd>A confirmar.</dd></div>
+        </dl>
+      </article>
+    </div>
+    <details class="more"><summary>Ver outras experiências</summary><ul class="other-cases">
+<li><h3>JoinWay e Daily Pulse</h3><p>Ferramentas de apoio à operação das jornadas. O Daily Pulse exemplifica como coletar avaliações dos participantes a cada encontro e dar à equipe uma visão rápida do que precisa ser ajustado.</p></li>
+<li><h3>Ambiente Integrado de Inovação Pública</h3><p>Articulação entre áreas em desafios transversais. Dois exemplos trabalhados foram o fluxo de autorização de eventos públicos e a leitura de ocupação e movimentação da hotelaria.</p></li>
+<li><h3>Serviços em Saúde, Educação e Cultura</h3><p>Casos para detalhar individualmente. Em Saúde, fluxos de atendimento nas UBS e conferência de sessões de fisioterapia. Em Educação, substituição de professores. Em Cultura, acessibilidade para pessoas com deficiência visual.</p></li>
+<li><h3>UDR Produtor Rural, Painel VISA e Vitrine da DIP</h3><p>Exemplos de organização de cadastros e atendimentos, integração de bases, análise territorial e gestão de projetos. Cada card pode mostrar qual informação passou a apoiar a rotina da equipe.</p></li>
+<li><h3>Join.View, SIG patrimonial e Observatório ITBI</h3><p>Projetos que mostram diferentes usos de dados territoriais, da visualização de informações urbanas à gestão de imóveis públicos e à análise de referências para avaliação imobiliária.</p></li>
+<li><h3>Invista em Joinville e PDTI</h3><p>Experiências em outras escalas de transformação. O portal organiza informações para quem avalia investir na cidade. O PDTI traduz prioridades de tecnologia e transformação digital em um plano de execução.</p></li>
+<li><h3>Sandbox municipal e minutas de CPSI</h3><p>A estruturação de sandbox municipal e de minutas de CPSI ilustra o trabalho de quem organiza a demanda pública.</p></li>
+<li><h3>InovaCAU</h3><p><strong>Protótipo ONEfive.</strong> Demonstração de triagem para fiscalização digital desenvolvida para a oportunidade do CAU/SP.</p></li>
+    </ul></details>
+  </div></section>
+  <section class="pocket" id="imersao" aria-labelledby="pocket-title"><div class="wrap pocket-box" data-reveal>
+    <div><p class="label kicker">Imersão Pocket</p><h2 id="pocket-title">Dois dias, 16 horas e um desafio real do órgão.</h2></div>
+    <div class="pocket-copy"><p><strong>O que o órgão recebe</strong></p><p>Uma rota de trabalho com o problema delimitado, as áreas envolvidas e os próximos passos.</p></div>
+  </div></section>
+  <section class="contact" id="contato" aria-labelledby="contact-title"><div class="wrap">
+    <h2 id="contact-title">Qual desafio público vocês precisam resolver?</h2>
+    <p>Conte o que está acontecendo, quem é afetado e o que já foi tentado.</p>
+    <a class="button" href="https://wa.me/554899533203">Conversar sobre o desafio <span aria-hidden="true">→</span></a>
+  </div></section>
+</main>
+<footer class="site-footer"><div class="footer-row"><p class="label">ONEfive · Inovação pública</p><a class="label" href="https://wa.me/554899533203">+55 48 9953-3203</a></div></footer>
+
+<script>
+const mobileMenu = document.querySelector('.mobile-menu');
+mobileMenu.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => { mobileMenu.open = false; });
+});
+mobileMenu.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mobileMenu.open) {
+    mobileMenu.open = false;
+    mobileMenu.querySelector('summary').focus();
+  }
+});
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (!isIntersecting) return;
+      target.classList.replace('entering', 'entered');
+      observer.unobserve(target);
+    });
+  });
+  document.querySelectorAll('[data-reveal]').forEach((element) => {
+    if (element.getBoundingClientRect().top <= window.innerHeight) return;
+    element.classList.add('entering');
+    observer.observe(element);
+  });
+}
+</script>
+</body>
+</html>
