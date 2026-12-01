@@ -4,33 +4,43 @@ import { montarContrato, faltasParaContrato, documentoValido, documentoFormatado
 import { contratoEmPdf } from '../lib/contratoPdf.js';
 
 const P = { nome: 'Ana Lima', tipo: 'pessoa', documento: '529.982.247-25', endereco: 'Rua X, 10, Joinville/SC', email: 'ana@ex.com', percentual_padrao: '7.50', pagamento_tipo: 'pix' };
-const O = { razao_social: null, cnpj: null, endereco: null, representante: 'Ricardo Soares' };
+const O = { razao_social: 'ONE FIVE INOVAÇÃO E NEGÓCIOS LTDA', cnpj: '36.715.981/0001-09', cidade: 'Florianópolis/SC' };
 
-test('contrato preenche as partes e o percentual', () => {
-  const c = montarContrato({ parceiro: P, onefive: O, cidade: 'Joinville/SC', data: '2026-12-01' });
+test('contrato do advogado: partes preenchidas e percentual por extenso', () => {
+  const c = montarContrato({ parceiro: { ...P, qualificacao: 'brasileira, casada, administradora' }, onefive: O, data: '2026-12-01' });
   const texto = c.blocos.map((b) => b.texto).join('\n');
-  assert.match(texto, /PARCEIRO: Ana Lima, pessoa física inscrita no CPF sob o nº 529\.982\.247-25/);
-  assert.match(texto, /pagará ao PARCEIRO 7,5% sobre os valores efetivamente recebidos/);
-  assert.match(texto, /por Pix/);
-  assert.match(texto, /Joinville\/SC, 01\/12\/2026\./);
+  assert.equal(c.titulo, 'Contrato de Parceria Comercial com Remuneração por Êxito');
+  assert.match(texto, /Ana Lima, brasileira, casada, administradora, inscrito\(a\) no CPF sob o nº 529\.982\.247-25, residente e domiciliado\(a\) em Rua X, 10, Joinville\/SC/);
+  assert.match(texto, /receberá 7,5% \(sete vírgula cinco por cento\) da RECEITA LÍQUIDA/);
+  assert.match(texto, /ONE FIVE INOVAÇÃO E NEGÓCIOS LTDA, pessoa jurídica de direito privado, inscrita no CNPJ sob o nº 36\.715\.981\/0001-09/);
+  assert.match(texto, /Florianópolis\/SC, 01\/12\/2026\./);
 });
 
-test('o que a minuta deixou em aberto sai como [a definir], nunca inventado', () => {
+test('o que falta sai como [a definir], nunca inventado', () => {
   const c = montarContrato({ parceiro: P, onefive: O, data: '2026-12-01' });
   const texto = c.blocos.map((b) => b.texto).join('\n');
-  assert.match(texto, /ONEFIVE: \[a definir\], inscrita no CNPJ sob o nº \[a definir\]/);
-  assert.match(texto, /foro da comarca de \[a definir\]/);
-  assert.doesNotMatch(texto, /\{|\}|undefined|null/);
+  assert.match(texto, /na \[a definir\], endereço eletrônico \[a definir\], neste ato representada por \[a definir\]/);
+  assert.doesNotMatch(texto, /\{|\}|undefined|null|xx|\[●\]/);
 });
 
-test('empresa vira CNPJ', () => {
-  const c = montarContrato({ parceiro: { ...P, tipo: 'empresa', documento: '11.222.333/0001-81' }, onefive: O, data: '2026-12-01' });
-  assert.match(c.blocos[2].texto, /pessoa jurídica inscrita no CNPJ sob o nº 11\.222\.333\/0001-81/);
+test('empresa: CNPJ, sede e representante', () => {
+  const c = montarContrato({ parceiro: { ...P, tipo: 'empresa', documento: '11.222.333/0001-81', representante: 'João, CPF 1' }, onefive: O, data: '2026-12-01' });
+  assert.match(c.blocos[1].texto, /pessoa jurídica de direito privado, inscrita no CNPJ sob o nº 11\.222\.333\/0001-81, com sede em Rua X, 10, Joinville\/SC, neste ato representada por João, CPF 1/);
+});
+
+test('porExtenso', async () => {
+  const { porExtenso } = await import('../lib/minutaParceiro.js');
+  assert.equal(porExtenso(10), 'dez');
+  assert.equal(porExtenso(7.5), 'sete vírgula cinco');
+  assert.equal(porExtenso(12.25), 'doze vírgula vinte e cinco');
+  assert.equal(porExtenso(100), 'cem');
+  assert.equal(porExtenso(21), 'vinte e um');
 });
 
 test('faltas para enviar', () => {
-  assert.deepEqual(faltasParaContrato({ email: 'a@b.c', tem_documento: true, tem_endereco: true, tipo: 'pessoa' }), []);
+  assert.deepEqual(faltasParaContrato({ email: 'a@b.c', tem_documento: true, tem_endereco: true, tipo: 'pessoa', tem_qualificacao: true }), []);
   assert.deepEqual(faltasParaContrato({ tipo: null }), ['e-mail', 'CPF/CNPJ', 'endereço', 'tipo (pessoa ou empresa)']);
+  assert.deepEqual(faltasParaContrato({ email: 'a', tem_documento: 1, tem_endereco: 1, tipo: 'empresa' }), ['representante legal']);
 });
 
 test('documentoValido confere os dígitos de CPF e CNPJ', () => {
