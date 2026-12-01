@@ -145,6 +145,15 @@ function Pendente() {
   }, []);
   return (
     <div className="of-hero of-pf-lamp" ref={ref} aria-hidden="true">
+      {/* A arte da lâmpada tem fundo cinza-claro (#E5E5E5): na home ele some
+          no hero claro, aqui virava uma mancha no roxo. O filtro troca o claro
+          por transparência: alfa = 13,25·A − 5·(R+G+B). O fundo (soma ≈ 2,69)
+          zera; a fumaça colorida (soma até ~2,45) fica inteira. */}
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <filter id="of-pf-sem-branco" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -5 -5 -5 13.25 0" />
+        </filter>
+      </svg>
       <span className="of-pf-lamp__luz" />
       <PalcoLampada ref={palcoRef} />
     </div>
