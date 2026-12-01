@@ -92,3 +92,42 @@ test('lançamento sem sessão não grava nada', async () => {
   await assert.rejects(() => criarLancamento(b, 'neg-1', { tipo: 'receita', rubrica: 'X', valor: '10' }), /NEXT_REDIRECT/);
   assert.deepEqual(b.gravou.insert, []);
 });
+
+import { receberLancamento } from '../lib/lancamentos.js';
+
+function bancoDoRecebimento(linhas) {
+  const filtros = [];
+  const b = bancoFalso();
+  const de = b.from.bind(b);
+  b.filtros = filtros;
+  b.from = (t) => {
+    if (t !== 'financeiro') return de(t);
+    const cadeia = {
+      eq: (c, v) => { filtros.push([c, v]); return cadeia; },
+      is: (c, v) => { filtros.push([c, v]); return cadeia; },
+      select: async () => ({ data: linhas, error: null }),
+    };
+    return { update: (v) => { b.gravou.update.push(v); return cadeia; } };
+  };
+  return b;
+}
+
+const ID = '5c43eccd-0023-460e-a06f-b5f901e41de0';
+
+test('receberLancamento grava hoje só em receita ainda aberta', async () => {
+  const b = bancoDoRecebimento([{ id: ID }]);
+  const r = await receberLancamento(b, ID);
+  assert.equal(b.gravou.update[0].pago_em, new Date().toISOString().slice(0, 10));
+  assert.deepEqual(b.filtros, [['id', ID], ['tipo', 'receita'], ['pago_em', null]]);
+  assert.equal(r.ok, true);
+});
+
+test('receberLancamento avisa quando nada mudou', async () => {
+  await assert.rejects(() => receberLancamento(bancoDoRecebimento([]), ID), /já estava recebida/);
+});
+
+test('receberLancamento recusa id que não é uuid', async () => {
+  const b = bancoDoRecebimento([{ id: ID }]);
+  await assert.rejects(() => receberLancamento(b, 'x'), /inválido/);
+  assert.deepEqual(b.gravou.update, []);
+});

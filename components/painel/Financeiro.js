@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation.js';
 
 import { somarPorTipo, aReceber } from '@/lib/financeiro.js';
 import { comissaoDoVinculo, margemComComissao } from '@/lib/comissao.js';
-import { criarLancamentoAcao, apagarLancamentoAcao, pagarComissaoAcao } from '@/app/(painel)/painel/acoes.js';
+import { criarLancamentoAcao, apagarLancamentoAcao, pagarComissaoAcao, receberLancamentoAcao } from '@/app/(painel)/painel/acoes.js';
 import Escolha from '@/components/painel/Escolha.js';
 
 const real = (v) => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
@@ -43,6 +43,14 @@ export default function Financeiro({ negocioId, lancamentos, negocio, vinculos =
     if (r?.erro) { definirLista(antes); definirErro(r.erro); return; }
     definirErro(null);
     router.refresh();
+  }
+
+  async function receber(l) {
+    definirPagando(l.id);
+    const r = await receberLancamentoAcao(l.id);
+    definirPagando(null);
+    definirErro(r?.erro ?? null);
+    if (!r?.erro) router.refresh();
   }
 
   async function lancar(e) {
@@ -107,8 +115,17 @@ export default function Financeiro({ negocioId, lancamentos, negocio, vinculos =
               {l.tipo === 'custo' ? '−' : ''}{real(l.valor)}
             </span>
             <span className="pn-lanc-sit num">
-              {l.pago_em ? 'pago ' + dataBr(l.pago_em) : dataBr(l.vencimento)}
+              {l.pago_em ? (l.tipo === 'receita' ? 'recebida ' : 'pago ') + dataBr(l.pago_em) : dataBr(l.vencimento)}
             </span>
+            {l.tipo === 'receita' && !l.pago_em && (
+              <button
+                className="pn-acao pn-acao--leve pa-pagar" type="button"
+                disabled={pagando === l.id} onClick={() => receber(l)}
+                aria-label={'Marcar ' + (l.rubrica || 'receita') + ' como recebida hoje'}
+              >
+                {pagando === l.id ? 'Gravando…' : 'Recebida'}
+              </button>
+            )}
             <button
               className="pn-apagar" type="button"
               onClick={() => apagar(l)} aria-label={'Apagar ' + (l.rubrica || 'lançamento')}
