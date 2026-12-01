@@ -52,7 +52,9 @@ export default function ContratoParceiro({ parceiroId, contratos, faltas, config
             </p>
             {c.pendentes?.length > 0 && <p className="pa-nota">Falta assinar: {c.pendentes.join(', ')}</p>}
             {c.semSinal && <p className="pa-nota">Sem resposta da plataforma de assinatura agora.</p>}
-            {c.arquivo && <a className="pa-nome" href={c.arquivo} target="_blank" rel="noopener noreferrer">Baixar assinado</a>}
+            {/* a Autentique devolve o link "signed" desde o envio, com as
+                assinaturas que houver; só oferecer quando todos assinaram */}
+            {c.situacao === 'assinado' && c.arquivo && <a className="pa-nome" href={c.arquivo} target="_blank" rel="noopener noreferrer">Baixar assinado</a>}
           </div>
         );
       })}
