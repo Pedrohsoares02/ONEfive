@@ -121,10 +121,10 @@ const OUTRAS = [
   ['InovaCAU · Protótipo ONEfive', 'Demonstração de triagem para fiscalização digital desenvolvida para a oportunidade do CAU/SP.'],
 ];
 
-/* A lâmpada da landing, de outro jeito: pendurada por um fio, de cabeça
-   para baixo, a fumaça escorrendo em direção aos três caminhos. Balança
-   devagar e segue o mouse de leve, como o palco da home. O wrapper leva
-   .of-hero porque todo o CSS do palco mora sob essa classe. */
+/* A lâmpada da landing, de outro jeito: menor, sobre o hero escuro,
+   flutuando devagar e acesa (a aura brilha em vez de tingir). Segue o mouse
+   de leve, como o palco da home. O wrapper leva .of-hero porque todo o CSS
+   do palco mora sob essa classe. */
 function Pendente() {
   const ref = useRef(null);
   const palcoRef = useRef(null);
@@ -145,7 +145,6 @@ function Pendente() {
   }, []);
   return (
     <div className="of-hero of-pf-lamp" ref={ref} aria-hidden="true">
-      <span className="of-pf-lamp__fio" />
       <span className="of-pf-lamp__luz" />
       <PalcoLampada ref={palcoRef} />
     </div>
@@ -317,7 +316,7 @@ function Frente({ f }) {
 
 export function Abertura() {
   return (
-    <Secao className="of-pf-hero" id="inicio" motes={['--of-pessoas', '--of-dados', '--of-processos']} antes={<Pendente />}>
+    <Secao className="of-pf-hero of-pf-escuro" id="inicio" motes={['--of-pessoas', '--of-dados', '--of-processos']} antes={<Pendente />}>
       <div className="of-pf-hero__grade">
         <div>
           <div className="of-sec__eyebrow of-reveal">

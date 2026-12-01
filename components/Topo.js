@@ -49,7 +49,7 @@ export default function Topo({ links = LINKS, mapa = MAPA_INICIO, inicio = '#ini
 
     const MAPA = mapa;
     let CAPS = [];
-    let escuro = null;
+    let escuros = [];
     let rodape = null;
     let visto = -1;
 
@@ -108,9 +108,11 @@ export default function Topo({ links = LINKS, mapa = MAPA_INICIO, inicio = '#ini
         }
       }
 
-      if (escuro) {
-        const r = escuro.getBoundingClientRect();
-        const agora = r.top < vh * 0.5 && r.bottom > vh * 0.5;
+      if (escuros.length) {
+        const agora = escuros.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top < vh * 0.5 && r.bottom > vh * 0.5;
+        });
         if (agora !== noite) {
           noite = agora;
           raiz.classList.toggle('of-noite', agora);
@@ -136,7 +138,8 @@ export default function Topo({ links = LINKS, mapa = MAPA_INICIO, inicio = '#ini
       CAPS = MAPA.map((c) => ({ el: document.querySelector(c[0]), t: c[1], n: c[2], cor: c[3] })).filter(
         (c) => c.el && c.el.offsetParent !== null
       );
-      escuro = document.querySelector('.of-final');
+      // dobras escuras: o fecho da home e as do portfólio (.of-pf-escuro)
+      escuros = [...document.querySelectorAll('.of-final, .of-pf-escuro')];
       rodape = document.querySelector('.of-rodape');
       visto = -1;
       sangra();

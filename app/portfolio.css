@@ -2,7 +2,7 @@
    com desfoque, botões); aqui só o que é próprio da página, prefixo of-pf-. */
 
 /* ---------- abertura ---------- */
-.of-pf-hero { --of-sec-topo: clamp(7rem, 12vw, 10rem); background: var(--bg-body); }
+.of-pf-hero { --of-sec-topo: clamp(7rem, 12vw, 10rem); }
 .of-pf-hero__grade {
     display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: end;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr);
@@ -18,6 +18,13 @@
     transition: -webkit-text-stroke .5s var(--ease-out-expo);
 }
 .of-pf-hero:hover .of-pf-hero__titulo b { -webkit-text-stroke-color: rgba(42, 21, 69, 1); }
+.of-pf-escuro .of-pf-hero__titulo b { -webkit-text-stroke-color: rgba(255, 255, 255, .34); }
+.of-pf-escuro.of-pf-hero:hover .of-pf-hero__titulo b { -webkit-text-stroke-color: #fff; }
+/* caminhos em vidro sobre o hero escuro */
+.of-pf-escuro .of-pf-caminho { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); }
+.of-pf-escuro .of-pf-caminho:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .3); box-shadow: 0 22px 40px -26px rgba(0, 0, 0, .7); }
+.of-pf-escuro .of-pf-caminho::after { background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .14) 50%, transparent 65%); }
+.of-pf-escuro .of-pf-caminho__n, .of-pf-escuro .of-pf-caminho__texto em { color: color-mix(in srgb, var(--pf-cor) 45%, #fff); }
 @supports not (-webkit-text-stroke: 1px #000) { .of-pf-hero__titulo b { color: var(--text-light); } }
 
 /* a régua das cinco cores se desenha da esquerda para a direita */
@@ -31,55 +38,42 @@
 .of-pf-hero__lado { border-left: 1px solid var(--border-light); padding-left: clamp(1rem, 3vw, 2.25rem); }
 .of-pf-hero__lado .of-sec__lead { margin-top: 0 !important; }
 
-/* ---------- a lâmpada pendurada ----------
+/* ---------- a lâmpada ----------
    O palco é o mesmo da home (PalcoLampada + CSS sob .of-hero). Aqui o
-   wrapper desfaz o que .of-hero tem de "dobra inteira" e vira uma peça
-   posicionada à direita, presa ao topo por um fio. */
+   wrapper desfaz o que .of-hero tem de "dobra inteira" e vira uma peça à
+   direita, flutuando sobre o hero escuro. */
 .of-hero.of-pf-lamp {
-    position: absolute; z-index: 1; top: 0; right: clamp(-2rem, 2vw, 3rem);
+    position: absolute; z-index: 1; top: clamp(4.5rem, 8vw, 6.5rem); right: clamp(-2rem, 2vw, 3rem);
     display: block; width: min(40vw, 600px); height: auto; min-height: 0;
     margin: 0; background: transparent; border: 0; overflow: visible; isolation: auto;
     --of-marca-x: 0%;
-    transform-origin: 50% 0;
-    animation: ofpf-pendulo 7s ease-in-out infinite alternate;
     opacity: 0;
 }
-.of-pf-hero.is-in .of-pf-lamp { animation: ofpf-desce-lamp 1.6s .2s var(--ease-out-expo) forwards, ofpf-pendulo 7s 1.8s ease-in-out infinite alternate; }
-@keyframes ofpf-desce-lamp { from { opacity: 0; translate: 0 -14%; } to { opacity: 1; translate: 0 0; } }
-@keyframes ofpf-pendulo { from { rotate: -1.8deg; } to { rotate: 1.8deg; } }
+.of-pf-hero.is-in .of-pf-lamp { animation: ofpf-acende 1.8s .2s var(--ease-out-expo) forwards, ofpf-flutua 9s 2s ease-in-out infinite; }
+@keyframes ofpf-acende { from { opacity: 0; scale: .9; filter: blur(10px) brightness(.6); } to { opacity: 1; scale: 1; filter: none; } }
+@keyframes ofpf-flutua { 0%, 100% { translate: 0 0; } 50% { translate: 0 -14px; } }
 
-.of-pf-lamp__fio { /* o fio que vem do teto até o bocal */
-    position: absolute; left: 50%; top: 0; width: 1.5px; height: clamp(5rem, 13vw, 9rem); margin-left: -.75px;
-    background: linear-gradient(rgba(42, 21, 69, 0), rgba(42, 21, 69, .55) 40%, #2A1545);
-}
-.of-pf-lamp .of-hero__bg {
-    position: relative; inset: auto; overflow: visible; display: block;
-    margin-top: clamp(4.6rem, 12vw, 8.4rem);
-}
+.of-pf-lamp .of-hero__bg { position: relative; inset: auto; overflow: visible; display: block; }
 .of-pf-lamp .of-stage { height: auto; width: 100%; aspect-ratio: 1; margin: 0; }
-/* de cabeça para baixo: o bocal fica no fio e a fumaça escorre */
 .of-pf-lamp .of-bulb__img {
-    -webkit-mask-image: radial-gradient(70% 72% at 50% 42%, #000 58%, transparent 100%);
-    mask-image: radial-gradient(70% 72% at 50% 42%, #000 58%, transparent 100%);
-    animation: ofpf-respira-inv 16s ease-in-out infinite;
+    -webkit-mask-image: radial-gradient(70% 72% at 50% 50%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(70% 72% at 50% 50%, #000 58%, transparent 100%);
 }
-@keyframes ofpf-respira-inv {
-    0%, 100% { transform: rotate(180deg) scale(1); }
-    50%      { transform: rotate(178.8deg) scale(1.04); }
-}
-/* raios e órbitas mais contidos: aqui a lâmpada divide espaço com o texto */
-.of-pf-lamp .of-rays { opacity: .55; }
-.of-pf-lamp .of-sparks i { animation-direction: reverse; } /* fagulhas caem, em vez de subir */
+/* no roxo, multiply apaga: aura e raios passam a somar luz */
+.of-pf-escuro .of-pf-lamp .of-aura { mix-blend-mode: screen; animation: ofh-spin 26s linear infinite, ofpf-aura 9s ease-in-out infinite; }
+@keyframes ofpf-aura { 0%, 100% { opacity: .32; } 50% { opacity: .5; } }
+.of-pf-escuro .of-pf-lamp .of-rays span { mix-blend-mode: screen; opacity: .22; }
+.of-pf-escuro .of-pf-lamp .of-orbit { border-color: rgba(255, 255, 255, .12); }
+.of-pf-escuro .of-pf-lamp .of-orbit--near { border-color: rgba(255, 255, 255, .08); }
 
-/* o cone de luz que desce até os caminhos */
+/* brilho que a lâmpada joga para baixo, sobre os caminhos */
 .of-pf-lamp__luz {
-    position: absolute; left: 50%; top: 58%; width: 150%; height: 120%; translate: -50% 0;
-    background: linear-gradient(180deg, rgba(240, 180, 41, .22), rgba(230, 24, 111, .10) 45%, rgba(31, 111, 178, 0) 100%);
-    clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-    filter: blur(24px); mix-blend-mode: multiply; pointer-events: none;
+    position: absolute; left: 50%; top: 62%; width: 140%; height: 90%; translate: -50% 0;
+    background: radial-gradient(50% 60% at 50% 0%, rgba(240, 180, 41, .28), rgba(230, 24, 111, .12) 45%, transparent 75%);
+    filter: blur(30px); mix-blend-mode: screen; pointer-events: none;
     animation: ofpf-luz 6s ease-in-out infinite;
 }
-@keyframes ofpf-luz { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes ofpf-luz { 0%, 100% { opacity: .6; } 50% { opacity: 1; } }
 
 /* o texto cabe à esquerda da lâmpada */
 .of-pf-hero .of-pf-hero__grade { grid-template-columns: minmax(0, 1fr); max-width: min(58%, 820px); }
@@ -182,7 +176,10 @@
     transition: color .3s;
 }
 .of-pf-oferta:hover h3 { color: var(--pf-cor); }
-.of-pf-oferta__quando { margin-top: .35rem; font-size: .875rem; line-height: 1.5; color: var(--pf-cor); font-weight: 500; }
+.of-pf-oferta__quando { /* discreto: o roxo da marca levemente tingido pela cor da frente */
+    margin-top: .3rem; font-size: .875rem; line-height: 1.5; font-weight: 500;
+    color: color-mix(in srgb, var(--pf-cor) 28%, var(--text-main));
+}
 .of-pf-oferta__entrega { margin-top: .55rem; font-size: 1rem; line-height: 1.65; color: var(--text-muted); }
 
 .of-pf-temas { margin-top: 1rem; }
@@ -309,8 +306,8 @@
 /* a cor da frente clareia para ler sobre o roxo */
 .of-pf-escuro .of-pf-frente__grade { --pf-cor-texto: color-mix(in srgb, var(--pf-cor) 45%, #fff); }
 .of-pf-escuro .of-pf-frente__sub,
-.of-pf-escuro .of-pf-oferta__quando,
 .of-pf-escuro .of-pf-oferta:hover h3 { color: var(--pf-cor-texto); }
+.of-pf-escuro .of-pf-oferta__quando { color: rgba(255, 255, 255, .78); }
 .of-pf-escuro .of-pf-frente__n { color: rgba(255, 255, 255, .06); }
 .of-pf-escuro .of-pf-oferta::before { background: #2A1545; }
 .of-pf-escuro .of-pf-oferta.is-in::before { background: var(--pf-cor-texto); border-color: var(--pf-cor-texto); box-shadow: 0 0 12px var(--pf-cor); }
@@ -330,8 +327,8 @@
 /* ---------- celular ---------- */
 @media (max-width: 960px) {
     .of-pf-hero .of-pf-hero__grade { max-width: none; }
-    .of-hero.of-pf-lamp { width: 62vw; right: -14vw; opacity: .45; }
-    .of-pf-hero.is-in .of-pf-lamp { animation: ofpf-pendulo 7s ease-in-out infinite alternate; opacity: .45; }
+    .of-hero.of-pf-lamp { width: 62vw; right: -14vw; top: 4rem; }
+    .of-pf-hero.is-in .of-pf-lamp { animation: ofpf-flutua 9s ease-in-out infinite; opacity: .5; }
     .of-pf-hero__grade, .of-pf-frente__grade, .of-pf-casos, .of-pf-pocket__miolo { grid-template-columns: 1fr; }
     .of-pf-hero__lado { border-left: 0; padding-left: 0; }
     .of-pf-frente__cab { position: relative; top: 0; }
@@ -353,3 +350,8 @@
     .of-pf-frente__n { opacity: 1 !important; transform: none !important; }
     .of-pf-pocket__aro, .of-pf-pocket__marcos i::after, .of-pf-frente__cab .of-sec__eyebrow i { animation: none !important; }
 }
+
+/* o botão claro da home pinta a pílula com --bg-surface, que no escuro vira
+   vidro e apaga o texto: aqui ele volta a ser pílula clara */
+.of-pf-escuro .of-cta-ghost > span { background: #F4F2F7; }
+.of-pf-escuro .of-cta-ghost:hover > span { background: #fff; }
