@@ -13,6 +13,7 @@ import ApagarNegocio from '@/components/painel/ApagarNegocio.js';
 import ParceirosDoNegocio from '@/components/painel/ParceirosDoNegocio.js';
 import { lerVinculos, listarParceirosParaEscolha } from '@/lib/parceiros.js';
 import { comissaoDoVinculo } from '@/lib/comissao.js';
+import { quandoBr, detalheLegivel } from '@/lib/valores.js';
 
 // Página de usuário logado: lê cookie de sessão, nada aqui pode ser
 // pré-renderizado. Rota bloqueante é o comportamento correto.
@@ -214,9 +215,9 @@ export default async function PaginaNegocio({ params }) {
                 {eventos.map((e) => (
                   <li key={e.id}>
                     <b>{e.acao}</b>
-                    {e.detalhe && <small>{e.detalhe}</small>}
+                    {e.detalhe && <small>{detalheLegivel(e.detalhe)}</small>}
                     <small>
-                      {e.autor?.nome || 'sistema'}, {new Date(e.criado_em).toLocaleString('pt-BR')}
+                      {e.autor?.nome || 'sistema'}, {quandoBr(e.criado_em)}
                     </small>
                   </li>
                 ))}
