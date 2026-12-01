@@ -104,6 +104,23 @@ export default function FormParceiro({ parceiro = null }) {
               </div>
             </div>
 
+            <div className="pn-dupla">
+              <div>
+                <label className="pn-rotulo" htmlFor="fp-doc">CPF ou CNPJ</label>
+                <input
+                  className="pn-entrada num" id="fp-doc" name="documento" inputMode="numeric" autoComplete="off"
+                  placeholder={p.tem_documento ? 'Em branco mantém o atual' : 'Só para o contrato'}
+                />
+              </div>
+              <div>
+                <label className="pn-rotulo" htmlFor="fp-end">Endereço</label>
+                <input
+                  className="pn-entrada" id="fp-end" name="endereco" autoComplete="off"
+                  placeholder={p.tem_endereco ? 'Em branco mantém o atual' : 'Rua, nº, cidade/UF'}
+                />
+              </div>
+            </div>
+
             <div>
               <label className="pn-rotulo" htmlFor="fp-obs">Observações</label>
               <textarea className="pn-entrada" id="fp-obs" name="observacoes" rows={3} maxLength={500} defaultValue={p.observacoes ?? ''} />
