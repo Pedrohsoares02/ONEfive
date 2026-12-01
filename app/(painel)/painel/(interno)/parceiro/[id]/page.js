@@ -2,7 +2,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation.js';
 
 import { criarClienteServidor } from '@/lib/supabase/servidor.js';
-import { exigirUsuario } from '@/lib/sessao.js';
+import { exigirUsuario, ehAdmin } from '@/lib/sessao.js';
+import ApagarNegocio from '@/components/painel/ApagarNegocio.js';
+import { apagarParceiroAcao } from '@/app/(painel)/painel/acoes.js';
 import { lerParceiros } from '@/lib/parceiros.js';
 import { somarComissoes, situacaoDaComissao } from '@/lib/comissao.js';
 import { ehIdentificador } from '@/lib/valores.js';
@@ -34,7 +36,7 @@ export default async function PaginaParceiro({ params }) {
   if (!ehIdentificador(id)) notFound();
 
   const cliente = await criarClienteServidor();
-  await exigirUsuario(cliente);
+  const pessoa = await exigirUsuario(cliente);
 
   const [parceiro] = await lerParceiros(cliente, id);
   if (!parceiro) notFound();
@@ -55,7 +57,16 @@ export default async function PaginaParceiro({ params }) {
           <h1>{parceiro.nome}</h1>
           <p className="pa-nota">{[tipo, parceiro.vinculo].filter(Boolean).join(' · ') || 'Cadastro inicial'}</p>
         </div>
-        <FormParceiro parceiro={parceiro} />
+        <div className="pa-cab-acoes">
+          <FormParceiro parceiro={parceiro} />
+          {ehAdmin(pessoa) && (
+            <ApagarNegocio
+              titulo={parceiro.nome} voltarPara="/painel/parceiros"
+              acao={apagarParceiroAcao.bind(null, parceiro.id)}
+              pergunta={<>Apagar o parceiro <strong>{parceiro.nome}</strong>? Não tem volta.</>}
+            />
+          )}
+        </div>
       </div>
 
       <div className="pa-numeros">
