@@ -33,6 +33,13 @@ Por vínculo negócio × parceiro:
 prevista total. A comissão já paga está dentro da prevista: não somar duas
 vezes. Conferir como `Financeiro.js` calcula a margem hoje antes de mexer.
 
+*Como ficou (`margemComComissao`):* a margem de sempre usa a receita
+**lançada** como base, então a comissão entra sobre essa mesma base
+(receita lançada × %), e por parceiro conta o maior entre isso e o já pago.
+Sobre `valor_previsto`, um projeto com só a primeira parcela lançada
+mostraria margem negativa. Custo com `parceiro_id` fica fora dos "outros
+custos".
+
 Travas (vieram da maquete, mantém):
 
 - o percentual de um vínculo não pode cair a ponto de a devida ficar menor que

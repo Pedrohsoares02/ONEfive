@@ -3,15 +3,18 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation.js';
 
-import { somarPorTipo, margem, aReceber } from '@/lib/financeiro.js';
-import { criarLancamentoAcao, apagarLancamentoAcao } from '@/app/(painel)/painel/acoes.js';
+import { somarPorTipo, aReceber } from '@/lib/financeiro.js';
+import { comissaoDoVinculo, margemComComissao } from '@/lib/comissao.js';
+import { criarLancamentoAcao, apagarLancamentoAcao, pagarComissaoAcao } from '@/app/(painel)/painel/acoes.js';
+import Escolha from '@/components/painel/Escolha.js';
 
 const real = (v) => 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
 const dataBr = (d) => (d ? d.split('-').reverse().join('/') : '—');
 
-export default function Financeiro({ negocioId, lancamentos }) {
+export default function Financeiro({ negocioId, lancamentos, negocio, vinculos = [] }) {
   const [lista, definirLista] = useState(lancamentos);
   const [erro, definirErro] = useState(null);
+  const [pagando, definirPagando] = useState(null);
   const router = useRouter();
 
   /* A lista pintada na hora é local, para a tela responder sem esperar o
@@ -21,7 +24,17 @@ export default function Financeiro({ negocioId, lancamentos }) {
 
   const receita = somarPorTipo(lista, 'receita');
   const custo = somarPorTipo(lista, 'custo');
-  const m = margem(lista);
+  // A comissão prevista entra na margem; o custo já pago a parceiro não soma de novo.
+  const m = margemComComissao(lista, vinculos);
+  const comissoes = vinculos.map((v) => ({ ...v, c: comissaoDoVinculo(negocio, lista, v) }));
+
+  async function pagar(v) {
+    definirPagando(v.parceiro_id);
+    const r = await pagarComissaoAcao(negocioId, v.parceiro_id);
+    definirPagando(null);
+    definirErro(r?.erro ?? null);
+    if (!r?.erro) router.refresh();
+  }
 
   async function apagar(l) {
     const antes = lista;
@@ -56,6 +69,31 @@ export default function Financeiro({ negocioId, lancamentos }) {
 
       {erro && <p className="pn-recusa pn-recusa--bloco" role="alert">{erro}</p>}
 
+      {comissoes.length > 0 && (
+        <ul className="pn-lanc pa-comissoes">
+          {comissoes.map((v) => (
+            <li key={v.parceiro_id}>
+              <span className="pn-lanc-txt">
+                <strong>Comissão de parceiro · {v.nome}</strong>
+                <span className="pn-lanc-rub num">
+                  A pagar agora {real(v.c.aPagar)} · Condicionada {real(v.c.condicionada)}
+                  {v.c.paga > 0 && ' · ' + real(v.c.paga) + ' pagos'}
+                </span>
+              </span>
+              <span className="pn-lanc-val num saida">−{real(v.c.prevista)}</span>
+              {v.c.aPagar > 0 && (
+                <button
+                  className="pn-acao pn-acao--leve pa-pagar" type="button"
+                  disabled={pagando === v.parceiro_id} onClick={() => pagar(v)}
+                >
+                  {pagando === v.parceiro_id ? 'Registrando…' : 'Marcar como paga'}
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
       <ul className="pn-lanc">
         {lista.map((l) => (
           <li key={l.id}>
@@ -82,10 +120,10 @@ export default function Financeiro({ negocioId, lancamentos }) {
 
         <li className="pn-nova">
           <form onSubmit={lancar} className="pn-nova__forma">
-            <select name="tipo" aria-label="Tipo">
-              <option value="receita">Receita</option>
-              <option value="custo">Custo</option>
-            </select>
+            <Escolha
+              name="tipo" rotulo="Tipo" className="pa-tipo"
+              opcoes={[{ valor: 'receita', nome: 'Receita' }, { valor: 'custo', nome: 'Custo' }]}
+            />
             <input className="pn-nova__tit" name="rubrica" placeholder="Rubrica. Ex: Hospedagem" aria-label="Rubrica" />
             <input className="pn-nova__val" name="valor" inputMode="decimal" placeholder="1.200" aria-label="Valor" />
             <input className="pn-nova__dt" name="vencimento" type="date" aria-label="Vencimento" />

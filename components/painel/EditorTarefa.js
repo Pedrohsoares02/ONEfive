@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation.js';
 
 import { COLUNAS_TAREFA } from '@/lib/funil.js';
 import { salvarTarefaAcao, apagarTarefaAcao } from '@/app/(painel)/painel/acoes.js';
+import Escolha from '@/components/painel/Escolha.js';
 
 /* A janela de tarefa, no padrão da página — não o prompt do navegador.
    Campos e ordem vindos do editor do painel da DIP: o que precisa ser feito,
@@ -94,17 +95,15 @@ export default function EditorTarefa({ aberta, tarefa, colunaPadrao, negocioId, 
 
           <label className="ed-campo">
             <span>Responsável</span>
-            <select name="responsavel" defaultValue={tarefa?.responsavel_id ?? ''}>
-              <option value="">Ninguém ainda</option>
-              {pessoas.map((p) => <option key={p.id} value={p.id}>{p.nome}</option>)}
-            </select>
+            <Escolha
+              name="responsavel" valorInicial={tarefa?.responsavel_id ?? ''}
+              opcoes={[{ valor: '', nome: 'Ninguém ainda' }, ...pessoas.map((p) => ({ valor: p.id, nome: p.nome }))]}
+            />
           </label>
 
           <label className="ed-campo">
             <span>Coluna</span>
-            <select name="coluna" value={coluna} onChange={(e) => definirColuna(e.target.value)}>
-              {COLUNAS_TAREFA.map((c) => <option key={c}>{c}</option>)}
-            </select>
+            <Escolha name="coluna" opcoes={COLUNAS_TAREFA} valor={coluna} aoMudar={definirColuna} />
           </label>
 
           <label className="ed-campo">
@@ -149,16 +148,14 @@ export default function EditorTarefa({ aberta, tarefa, colunaPadrao, negocioId, 
                 })}
               </ul>
             )}
-            <select
-              value="" aria-label="Adicionar dependência"
-              onChange={(e) => { if (e.target.value) definirDepende([...depende, e.target.value]); }}
-              disabled={candidatas.length === 0}
-            >
-              <option value="">
-                {candidatas.length ? 'Escolha uma tarefa…' : 'Nenhuma outra tarefa neste negócio'}
-              </option>
-              {candidatas.map((t) => <option key={t.id} value={t.id}>{t.titulo}</option>)}
-            </select>
+            <Escolha
+              valor="" rotulo="Adicionar dependência" desabilitado={candidatas.length === 0}
+              aoMudar={(id) => { if (id) definirDepende([...depende, id]); }}
+              opcoes={[
+                { valor: '', nome: candidatas.length ? 'Escolha uma tarefa…' : 'Nenhuma outra tarefa neste negócio' },
+                ...candidatas.map((t) => ({ valor: t.id, nome: t.titulo })),
+              ]}
+            />
           </div>
 
           <label className="ed-campo ed-inteiro">

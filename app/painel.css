@@ -1559,3 +1559,123 @@ dialog.ed-janela::backdrop { background: rgba(42, 21, 69, .4); backdrop-filter: 
 .pj-carteira__linha:hover { background: #F7F2FB; }
 .pj-carteira__linha b { display: block; font-weight: 500; font-size: 13.5px; }
 .pj-carteira__linha small { font-size: 12.5px; color: var(--muted); }
+
+/* ---------- lista de escolha (substitui o <select> nativo) ----------
+   Mesmo corpo do .pn-entrada; o menu é desenhado, não o cinza do sistema,
+   e a seta tem respiro da borda. */
+.pn-escolha { position: relative; min-width: 0; }
+.pn-escolha__gatilho {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    font: inherit; font-size: 14px; color: inherit; text-align: left; cursor: pointer;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 10px 14px 10px 13px;
+}
+.pn-escolha__gatilho span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-escolha__gatilho:disabled { cursor: default; opacity: .55; }
+.pn-escolha__gatilho[aria-expanded="true"], .pn-escolha__gatilho:focus-visible {
+    outline: none; border-color: var(--vivo); background: var(--card);
+    box-shadow: 0 0 0 3px rgba(230, 24, 111, .12);
+}
+.pn-escolha__seta {
+    flex: none; width: 7px; height: 7px; margin-right: 2px;
+    border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg); transition: transform .15s;
+}
+[aria-expanded="true"] > .pn-escolha__seta { transform: translateY(2px) rotate(225deg); }
+.pn-escolha__menu {
+    position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 5px);
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 6px;
+    box-shadow: 0 12px 28px -8px rgba(42, 21, 69, .22); max-height: 240px; overflow: auto;
+}
+.pn-escolha__menu [role="option"] {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font: inherit; font-size: 13.5px; color: inherit; text-align: left; cursor: pointer;
+    background: none; border: 0; border-radius: 8px; padding: 8px 10px;
+}
+.pn-escolha__menu [role="option"]:hover,
+.pn-escolha__menu [role="option"]:focus-visible,
+.pn-escolha__menu [aria-selected="true"] { background: #F3EEF8; outline: none; }
+.pn-nova .pa-tipo { width: 120px; }
+.pn-nova .pa-tipo .pn-escolha__gatilho { padding: 8px 12px 8px 10px; border-radius: 7px; }
+
+/* ---------- parceiros ---------- */
+.pa-nota { color: var(--muted); font-size: 12.5px; margin: 0; }
+.pa-migalha { display: inline-block; margin-bottom: 14px; color: var(--muted); font-size: 13px; text-decoration: none; }
+.pa-migalha:hover { color: var(--ink); }
+
+.pa-numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.pa-numeros--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pa-numero { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 19px; min-width: 0; }
+.pa-numero strong {
+    display: block; margin: 6px 0 2px; font-family: var(--display); font-weight: 500;
+    font-size: clamp(19px, 2.3vw, 26px); letter-spacing: -.04em; line-height: 1.15; overflow-wrap: anywhere;
+}
+.pa-numero__r { display: block; color: var(--muted); font-size: 13px; }
+.pa-numero.escuro { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pa-numero.escuro .pa-numero__r { color: #E2D9EE; }
+@media (max-width: 780px) { .pa-numeros, .pa-numeros--tres { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.pa-painel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+.pa-painel__cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 15px 19px; }
+.pa-painel__cab h2 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: -.03em; }
+.pa-busca { max-width: 300px; padding: 9px 12px; }
+.pa-rolar { overflow-x: auto; }
+.pa-tabela { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.pa-tabela th, .pa-tabela td { border-top: 1px solid var(--line); padding: 12px 16px; vertical-align: middle; }
+.pa-tabela th { background: #FCFBFE; color: var(--muted); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.pa-tabela th:first-child, .pa-tabela td:first-child { padding-left: 19px; }
+.pa-tabela th:last-child, .pa-tabela td:last-child { padding-right: 19px; }
+.pa-tabela tbody tr:hover { background: #FCFBFE; }
+.pa-tabela .num { text-align: right; white-space: nowrap; }
+.pa-vazio { padding: 20px 19px; color: var(--muted); margin: 0; }
+.pa-quem { display: flex; align-items: center; gap: 11px; min-width: 180px; }
+.pa-av {
+    flex: none; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+    background: #F3EEF8; font-size: 12px; font-weight: 600;
+}
+.pa-av.empresa { background: #EAF2F9; color: #245A87; }
+.pa-nome { font-weight: 600; text-decoration: none; color: inherit; }
+.pa-nome:hover { text-decoration: underline; }
+.pa-selo { display: inline-block; border-radius: 999px; padding: 3px 9px; background: #F3EEF8; font-size: 12px; white-space: nowrap; }
+.pa-selo.pago { background: #E8F4EF; color: #28664E; }
+.pa-selo.aberto { background: #FAF1DB; color: #765507; }
+.pa-selo.futuro { background: #EAF2FA; color: #245A87; }
+
+.pa-ficha { display: grid; grid-template-columns: minmax(260px, .85fr) minmax(0, 1.65fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .pa-ficha { grid-template-columns: 1fr; } }
+.pa-linhas { margin: 0; }
+.pa-linhas div { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pa-linhas dt { color: var(--muted); }
+.pa-linhas dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.pa-obs { margin: 12px 0 0; font-size: 13.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pa-dado { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.pa-dado .fc-rot { margin-bottom: 6px; }
+.pa-pagamento { margin: 0 0 10px; font-size: 14px; overflow-wrap: anywhere; }
+
+/* editor de vínculos: formulário de novo negócio e ficha do negócio */
+.pa-editor { display: grid; gap: 9px; }
+.pa-vinculo { padding: 9px 11px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+.pa-vinculo__topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pa-vinculo__topo a { font-weight: 600; font-size: 14px; color: inherit; text-decoration: none; }
+.pa-vinculo__topo a:hover { text-decoration: underline; }
+.pa-vinculo__pct { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.pa-vinculo__pct input {
+    width: 64px; font: inherit; font-size: 13.5px; color: var(--ink); text-align: right;
+    background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 5px 7px;
+}
+.pa-vinculo__pct input:focus { outline: none; border-color: var(--vivo); box-shadow: 0 0 0 3px rgba(230, 24, 111, .12); }
+.pa-vinculo__conta { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+.pa-vinculo .pa-nota { margin-top: 5px; }
+.pa-texto { margin-top: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 500; color: var(--ink); cursor: pointer; }
+.pa-texto:hover { text-decoration: underline; }
+.pa-combo { position: relative; }
+.pa-combo .pn-entrada { padding: 9px 12px; }
+.pa-criar { color: var(--risk); font-weight: 600; border-top: 1px solid var(--line) !important; border-radius: 0 0 8px 8px !important; }
+.pa-rapido { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; background: var(--paper); padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+.pa-rapido .pn-entrada { background: var(--card); padding: 9px 11px; }
+.pa-rapido__acoes { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 8px; }
+.pa-rapido__acoes .pn-acao { padding: 7px 14px; font-size: 13px; }
+
+/* linhas de comissão no financeiro do negócio */
+.pa-comissoes { margin-bottom: 12px; }
+.pa-comissoes li { flex-wrap: wrap; }
+.pa-pagar { padding: 6px 14px; font-size: 13px; }
