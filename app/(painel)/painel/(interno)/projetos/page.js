@@ -7,6 +7,7 @@ import {
 import { ETAPAS_PROJETO } from '@/lib/funil.js';
 import Projetos from '@/components/painel/Projetos.js';
 import NovoNegocio from '@/components/painel/NovoNegocio.js';
+import { listarParceirosParaEscolha } from '@/lib/parceiros.js';
 
 // Página de usuário logado: lê cookie de sessão, nada aqui pode ser
 // pré-renderizado. Rota bloqueante é o comportamento correto.
@@ -18,10 +19,11 @@ export default async function PaginaProjetos() {
   const cliente = await criarClienteServidor();
   await exigirUsuario(cliente);
 
-  const [achados, pessoas, clientes, movimento] = await Promise.all([
+  const [achados, pessoas, clientes, parceiros, movimento] = await Promise.all([
     listarNegocios(cliente, ETAPAS_PROJETO),
     listarPessoas(cliente),
     listarClientes(cliente),
+    listarParceirosParaEscolha(cliente),
     lerMovimento(cliente),
   ]);
 
@@ -39,7 +41,7 @@ export default async function PaginaProjetos() {
         <>
           <div className="pn-barra">
             <div><h1>Projetos</h1></div>
-            <NovoNegocio etapas={ETAPAS_PROJETO} pessoas={pessoas} clientes={clientes} rotulo="Novo projeto" />
+            <NovoNegocio etapas={ETAPAS_PROJETO} pessoas={pessoas} clientes={clientes} parceiros={parceiros} rotulo="Novo projeto" />
           </div>
           <p className="pn-vazio">
             Nenhum projeto ainda. Um lead vira projeto quando você o move para Em andamento.
@@ -47,7 +49,7 @@ export default async function PaginaProjetos() {
         </>
       ) : (
         <Projetos projetos={projetos} pessoas={pessoas}>
-          <NovoNegocio etapas={ETAPAS_PROJETO} pessoas={pessoas} clientes={clientes} rotulo="Novo projeto" />
+          <NovoNegocio etapas={ETAPAS_PROJETO} pessoas={pessoas} clientes={clientes} parceiros={parceiros} rotulo="Novo projeto" />
         </Projetos>
       )}
     </main>

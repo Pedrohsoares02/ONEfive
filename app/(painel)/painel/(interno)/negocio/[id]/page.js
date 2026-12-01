@@ -10,6 +10,9 @@ import Contatos from '@/components/painel/Contatos.js';
 import Tarefas from '@/components/painel/Tarefas.js';
 import Financeiro from '@/components/painel/Financeiro.js';
 import ApagarNegocio from '@/components/painel/ApagarNegocio.js';
+import ParceirosDoNegocio from '@/components/painel/ParceirosDoNegocio.js';
+import { lerVinculos, listarParceirosParaEscolha } from '@/lib/parceiros.js';
+import { comissaoDoVinculo } from '@/lib/comissao.js';
 
 // Página de usuário logado: lê cookie de sessão, nada aqui pode ser
 // pré-renderizado. Rota bloqueante é o comportamento correto.
@@ -32,7 +35,7 @@ export default async function PaginaNegocio({ params }) {
 
   if (!negocio) notFound();
 
-  const [pessoas, eventos, lancamentos, tarefas, ultimoEm, contatos] = await Promise.all([
+  const [pessoas, eventos, lancamentos, tarefas, ultimoEm, contatos, vinculosLidos, cadastro] = await Promise.all([
     listarPessoas(cliente),
     cliente
       .from('evento')
@@ -42,7 +45,7 @@ export default async function PaginaNegocio({ params }) {
       .then((r) => r.data ?? []),
     cliente
       .from('financeiro')
-      .select('id, tipo, rubrica, descricao, valor, vencimento, pago_em')
+      .select('id, tipo, rubrica, descricao, valor, vencimento, pago_em, parceiro_id')
       .eq('negocio_id', id)
       .order('vencimento', { ascending: true })
       .then((r) => r.data ?? []),
@@ -66,7 +69,16 @@ export default async function PaginaNegocio({ params }) {
           .order('criado_em', { ascending: true })
           .then((r) => r.data ?? [])
       : Promise.resolve([]),
+    lerVinculos(cliente, id),
+    listarParceirosParaEscolha(cliente),
   ]);
+
+  const vinculos = vinculosLidos.map((v) => ({
+    parceiro_id: v.parceiro_id,
+    nome: v.parceiro?.nome ?? 'Parceiro',
+    percentual: v.percentual,
+    comissao: comissaoDoVinculo(negocio, lancamentos, v),
+  }));
 
   const lead = ehLead(negocio);
   const hoje = new Date().toISOString().slice(0, 10);
@@ -163,6 +175,14 @@ export default async function PaginaNegocio({ params }) {
           </div>
 
           <div className="fc-bloco">
+            <p className="fc-rot">Parceiros</p>
+            <ParceirosDoNegocio
+              negocioId={negocio.id} cadastro={cadastro} vinculos={vinculos}
+              base={Number(negocio.valor_previsto) || 0} podeRemover={ehAdmin(pessoa)}
+            />
+          </div>
+
+          <div className="fc-bloco">
             <p className="fc-rot">Notas</p>
             <p className="fc-nota">
               <CampoDoNegocio
@@ -182,7 +202,7 @@ export default async function PaginaNegocio({ params }) {
 
           <section className="fc-sec">
             <h2>Financeiro</h2>
-            <Financeiro negocioId={negocio.id} lancamentos={lancamentos} />
+            <Financeiro negocioId={negocio.id} lancamentos={lancamentos} negocio={negocio} vinculos={vinculos} />
           </section>
 
           <section className="fc-sec">

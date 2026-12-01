@@ -8,6 +8,7 @@ const PAGINAS = [
   ['/painel/leads', 'Leads'],
   ['/painel/projetos', 'Projetos'],
   ['/painel/colina', 'Colina'],
+  ['/painel/parceiros', 'Parceiros'],
 ];
 
 export default function NavPainel() {

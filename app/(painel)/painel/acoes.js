@@ -10,6 +10,11 @@ import {
 } from '@/lib/tarefas.js';
 import { criarLancamento, apagarLancamento } from '@/lib/lancamentos.js';
 import { criarContato, salvarCampoContato, apagarContato } from '@/lib/contatos.js';
+import {
+  criarParceiro, salvarParceiro, revelarPagamento, vincularParceiro,
+  mudarPercentual, desvincularParceiro, pagarComissao,
+} from '@/lib/parceiros.js';
+import { percentualDeTexto } from '@/lib/comissao.js';
 import { ehRedirecionamento } from '@/lib/erros.js';
 
 /* Toda ação volta { ok } ou { erro: <frase> }: a tela mostra a frase e
@@ -33,8 +38,18 @@ export async function moverEtapaAcao(negocioId, novaEtapa) {
   return { ok: true };
 }
 
+/* Os parceiros escolhidos no formulário entram junto. O percentual é
+   conferido antes de criar o negócio, para um erro não deixá-lo pela metade. */
 export async function criarNegocioAcao(dados) {
-  return executar((c) => criarNegocio(c, dados));
+  const parceiros = Array.isArray(dados?.parceiros) ? dados.parceiros : [];
+  if (parceiros.some((p) => percentualDeTexto(p?.percentual) === null)) {
+    return { erro: 'Percentual de parceiro inválido: use um número de 0 a 100.' };
+  }
+  return executar(async (c) => {
+    const negocio = await criarNegocio(c, dados);
+    for (const p of parceiros) await vincularParceiro(c, negocio.id, p.id, p.percentual);
+    return negocio;
+  });
 }
 
 export async function salvarCampoAcao(negocioId, campo, valor) {
@@ -103,4 +118,38 @@ export async function criarLancamentoAcao(negocioId, dados) {
 
 export async function apagarLancamentoAcao(lancamentoId) {
   return executar((c) => apagarLancamento(c, lancamentoId));
+}
+
+export async function criarParceiroAcao(dados) {
+  return executar((c) => criarParceiro(c, dados));
+}
+
+export async function salvarParceiroAcao(parceiroId, dados) {
+  return executar((c) => salvarParceiro(c, parceiroId, dados));
+}
+
+/* Não revalida a página: só devolve o dado para quem clicou em "Revelar". */
+export async function revelarPagamentoAcao(parceiroId) {
+  try {
+    return { ok: true, ...(await revelarPagamento(await criarClienteServidor(), parceiroId)) };
+  } catch (erro) {
+    if (ehRedirecionamento(erro)) throw erro;
+    return { erro: erro.message };
+  }
+}
+
+export async function vincularParceiroAcao(negocioId, parceiroId, percentual) {
+  return executar((c) => vincularParceiro(c, negocioId, parceiroId, percentual));
+}
+
+export async function mudarPercentualAcao(negocioId, parceiroId, percentual) {
+  return executar((c) => mudarPercentual(c, negocioId, parceiroId, percentual));
+}
+
+export async function desvincularParceiroAcao(negocioId, parceiroId) {
+  return executar((c) => desvincularParceiro(c, negocioId, parceiroId));
+}
+
+export async function pagarComissaoAcao(negocioId, parceiroId) {
+  return executar((c) => pagarComissao(c, negocioId, parceiroId));
 }

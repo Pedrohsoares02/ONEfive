@@ -4,6 +4,7 @@ import { listarNegocios, listarPessoas, listarClientes, lerMovimento, comMovimen
 import { ETAPAS_LEAD } from '@/lib/funil.js';
 import FunilLeads from '@/components/painel/FunilLeads.js';
 import NovoNegocio from '@/components/painel/NovoNegocio.js';
+import { listarParceirosParaEscolha } from '@/lib/parceiros.js';
 
 // Página de usuário logado: lê cookie de sessão, nada aqui pode ser
 // pré-renderizado. Rota bloqueante é o comportamento correto.
@@ -15,10 +16,11 @@ export default async function PaginaLeads() {
   const cliente = await criarClienteServidor();
   await exigirUsuario(cliente);
 
-  const [achados, pessoas, clientes, movimento] = await Promise.all([
+  const [achados, pessoas, clientes, parceiros, movimento] = await Promise.all([
     listarNegocios(cliente, ETAPAS_LEAD),
     listarPessoas(cliente),
     listarClientes(cliente),
+    listarParceirosParaEscolha(cliente),
     lerMovimento(cliente),
   ]);
   const negocios = comMovimento(achados, movimento);
@@ -28,7 +30,7 @@ export default async function PaginaLeads() {
       <main className="pn-tela">
         <div className="pn-barra">
           <div><h1>Leads</h1></div>
-          <NovoNegocio etapas={ETAPAS_LEAD} pessoas={pessoas} clientes={clientes} rotulo="Novo lead" />
+          <NovoNegocio etapas={ETAPAS_LEAD} pessoas={pessoas} clientes={clientes} parceiros={parceiros} rotulo="Novo lead" />
         </div>
         <p className="pn-vazio">Nenhum lead ainda. O primeiro cadastro cria o código NEG-001.</p>
       </main>
@@ -38,7 +40,7 @@ export default async function PaginaLeads() {
   return (
     <main className="pn-tela">
       <FunilLeads negocios={negocios} pessoas={pessoas} etapas={ETAPAS_LEAD}>
-        <NovoNegocio etapas={ETAPAS_LEAD} pessoas={pessoas} clientes={clientes} rotulo="Novo lead" />
+        <NovoNegocio etapas={ETAPAS_LEAD} pessoas={pessoas} clientes={clientes} parceiros={parceiros} rotulo="Novo lead" />
       </FunilLeads>
     </main>
   );
