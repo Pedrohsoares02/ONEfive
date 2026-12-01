@@ -36,7 +36,7 @@ const FRENTES = [
     ],
   },
   {
-    id: 'fechada', n: '02', cor: '--of-dados', motes: ['--of-dados', '--of-pessoas'], sub: 'Melhoria de dentro para fora',
+    id: 'fechada', n: '02', cor: '--of-dados', motes: ['--of-dados', '--of-pessoas'], sub: 'Melhoria de dentro para fora', escuro: true,
     nome: 'Inovação Fechada',
     lead: 'Melhore serviços e processos com quem conhece o problema por dentro.',
     texto: 'Aqui entram os desafios que podem avançar com as equipes, os dados e a estrutura do próprio órgão. A oferta cobre desde repensar um fluxo simples até desenvolver e testar um produto digital.',
@@ -235,7 +235,7 @@ function Frente({ f }) {
   useCascata(listaRef, '.of-pf-oferta');
   useFio(listaRef);
   return (
-    <Secao className={'of-pf-frente of-pf-frente--' + f.id} id={f.id} motes={f.motes}>
+    <Secao className={'of-pf-frente of-pf-frente--' + f.id + (f.escuro ? ' of-pf-escuro' : '')} id={f.id} motes={f.motes}>
       <div className="of-pf-frente__grade" style={{ '--pf-cor': `var(${f.cor})` }}>
         <header className="of-pf-frente__cab">
           <span className="of-pf-frente__n" aria-hidden="true">{f.n}</span>
@@ -337,7 +337,7 @@ export function Experiencias() {
   const ref = useRef(null);
   useCascata(ref, '.of-pf-caso, .of-pf-outras li');
   return (
-    <Secao className="of-pf-exp" id="experiencias" motes={['--of-tecnologia', '--of-metodo']}>
+    <Secao className="of-pf-exp of-pf-escuro" id="experiencias" motes={['--of-tecnologia', '--of-metodo', '--of-pessoas']}>
       <div ref={ref}>
         <div className="of-sec__eyebrow of-reveal">
           <i aria-hidden="true" />

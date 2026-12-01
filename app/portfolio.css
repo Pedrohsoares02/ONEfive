@@ -75,7 +75,6 @@
 .of-pf-caminho:hover .of-pf-caminho__seta { color: var(--pf-cor); transform: translateY(3px); }
 
 /* ---------- uma seção por frente ---------- */
-.of-pf-frente--fechada { background: var(--bg-canvas); }
 .of-pf-frente__grade {
     display: grid; gap: clamp(2rem, 6vw, 6rem); align-items: start;
     grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
@@ -151,7 +150,7 @@
 @keyframes ofpf-desce { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
 /* ---------- experiências ---------- */
-.of-pf-exp { background: var(--bg-surface); }
+.of-pf-exp { background: var(--bg-surface); } /* fundo real: .of-pf-escuro */
 .of-pf-casos {
     display: grid; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); align-items: stretch;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
@@ -235,6 +234,44 @@
 }
 .of-pf-pocket__marcos i:last-of-type::after { animation-delay: 1.4s; }
 @keyframes ofpf-corre { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+
+/* ---------- dobras escuras: o roxo da marca quebra o branco ----------
+   Mesmo recurso da dobra "Três caminhos" da home (.of-programa): os tokens
+   de texto se invertem aqui dentro. Fechada e Experiências alternam com as
+   claras, e o fecho em vídeo fecha a sequência. */
+.of-pf-escuro {
+    --text-main: #FFFFFF;
+    --text-muted: rgba(255, 255, 255, .66);
+    --text-light: rgba(255, 255, 255, .4);
+    --border-light: rgba(255, 255, 255, .13);
+    --border-hover: rgba(255, 255, 255, .28);
+    --bg-canvas: rgba(255, 255, 255, .06);
+    --bg-surface: rgba(255, 255, 255, .1);
+    background: radial-gradient(120% 90% at 85% 0%, #3A1D5E 0%, #2A1545 55%, #1E0F33 100%);
+}
+.of-pf-escuro .of-sec__motes span { opacity: .26; mix-blend-mode: screen; }
+.of-pf-escuro .of-sec__title b { -webkit-text-stroke-color: rgba(255, 255, 255, .34); }
+.of-pf-escuro:hover .of-sec__title b { -webkit-text-stroke-color: #fff; }
+/* a cor da frente clareia para ler sobre o roxo */
+.of-pf-escuro .of-pf-frente__grade { --pf-cor-texto: color-mix(in srgb, var(--pf-cor) 45%, #fff); }
+.of-pf-escuro .of-pf-frente__sub,
+.of-pf-escuro .of-pf-oferta__quando,
+.of-pf-escuro .of-pf-oferta:hover h3 { color: var(--pf-cor-texto); }
+.of-pf-escuro .of-pf-frente__n { color: rgba(255, 255, 255, .06); }
+.of-pf-escuro .of-pf-oferta::before { background: #2A1545; }
+.of-pf-escuro .of-pf-oferta.is-in::before { background: var(--pf-cor-texto); border-color: var(--pf-cor-texto); box-shadow: 0 0 12px var(--pf-cor); }
+.of-pf-escuro .of-pf-ofertas__fio { background: linear-gradient(var(--pf-cor-texto), var(--pf-cor)); box-shadow: 0 0 10px var(--pf-cor); }
+.of-pf-escuro .of-pf-temas summary { color: #fff; }
+.of-pf-escuro .of-pf-temas__lista > div { border-left-color: var(--pf-cor-texto); }
+/* os cartões de experiência continuam brancos, com o texto escuro de volta */
+.of-pf-escuro .of-pf-caso {
+    --text-main: #2A1545; --text-muted: #6B6280; --border-light: #E7E3EE; --bg-canvas: #FAFAFC;
+    color: var(--text-main); border-color: transparent;
+    box-shadow: 0 28px 60px -34px rgba(0, 0, 0, .6);
+}
+.of-pf-escuro .of-pf-mais summary { background: rgba(255, 255, 255, .08); color: #fff; border-color: rgba(255, 255, 255, .25); }
+.of-pf-escuro .of-pf-mais summary:hover { background: rgba(255, 255, 255, .16); }
+.of-pf-escuro .of-pf-outras li { border-top-color: rgba(255, 255, 255, .16); }
 
 /* ---------- celular ---------- */
 @media (max-width: 960px) {
