@@ -161,9 +161,10 @@ function Pendente() {
 }
 
 /* Seção da landing: sangria de janela inteira + entrada "is-in". */
-function Secao({ className = '', id, children, motes = [], antes = null }) {
+function Secao({ className = '', id, children, motes = [], antes = null, topo = false }) {
   const ref = useRef(null);
-  useSangria(ref);
+  // topo: a primeira dobra cola no alto da janela, como o hero da home
+  useSangria(ref, { comTopo: topo });
   useRevealOnView(ref);
   return (
     <section className={'of-sec of-sec--full ' + className} id={id} ref={ref}>
@@ -325,7 +326,7 @@ function Frente({ f }) {
 
 export function Abertura() {
   return (
-    <Secao className="of-pf-hero of-pf-escuro" id="inicio" motes={['--of-pessoas', '--of-dados', '--of-processos']} antes={<Pendente />}>
+    <Secao className="of-pf-hero of-pf-escuro" id="inicio" topo motes={['--of-pessoas', '--of-dados', '--of-processos']} antes={<Pendente />}>
       <div className="of-pf-hero__grade">
         <div>
           <div className="of-sec__eyebrow of-reveal">
