@@ -5,7 +5,10 @@ html {
     /* o site é claro por natureza. Sem isto o Chrome do Android inverte as
        cores sozinho (auto dark) e os cartões saem com tons errados. */
     color-scheme: only light;
+    /* links para dobras (#cultura, #frentes…) deslizam até o destino */
+    scroll-behavior: smooth;
 }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* =========================================================================
    ONEfive — base comum das dobras
