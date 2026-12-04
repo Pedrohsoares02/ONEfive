@@ -2011,7 +2011,9 @@ html.of-modal-aberto, body.of-modal-aberto { overflow: hidden; }
 .of-topo {
     position: fixed; inset: 0 0 auto 0; z-index: 900;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 1.1rem clamp(1.25rem, 5vw, 5rem);
+    /* mesma régua do conteúdo (.of-hero__inner / .of-sec__inner: até 1600px,
+       1,5rem ou 2,5rem de respiro), para o logo e o menu baterem com as dobras */
+    padding: 1.1rem max(1.5rem, calc((100% - 1600px) / 2 + 1.5rem));
     background: transparent; border-bottom: 1px solid transparent;
     transition: background .5s var(--suave), border-color .5s var(--suave),
                 backdrop-filter .5s var(--suave);
@@ -2021,6 +2023,9 @@ html.of-modal-aberto, body.of-modal-aberto { overflow: hidden; }
     border-bottom-color: var(--linha);
     -webkit-backdrop-filter: blur(18px) saturate(1.5);
     backdrop-filter: blur(18px) saturate(1.5);
+}
+@media (min-width: 768px) {
+    .of-topo { padding-inline: max(2.5rem, calc((100% - 1600px) / 2 + 2.5rem)); }
 }
 .of-noite .of-topo.is-cola {
     background: rgba(20, 10, 36, .74); border-bottom-color: rgba(255, 255, 255, .1);

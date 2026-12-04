@@ -24,7 +24,7 @@ const alvo = (url) => (/^https?:\/\//i.test(url) ? { target: '_blank', rel: 'noo
 
 /* links, mapa e inicio deixam outra página (o portfólio) usar o mesmo
    cabeçalho; sem props, é o da página inicial. */
-export default function Topo({ links = LINKS, mapa = MAPA_INICIO, inicio = '#inicio', atual = null }) {
+export default function Topo({ links = LINKS, mapa = MAPA_INICIO, inicio = '/', atual = null }) {
   const marcaRef = useRef(null);
 
   // cromo da página inteira: barra fixa, trilho de progresso, menu de
