@@ -253,6 +253,7 @@
     display: block; width: 100%; text-align: left; font: inherit; color: inherit;
     background: var(--card); border: 1px solid var(--line); border-radius: 10px;
     padding: 12px 13px 12px 15px; margin-bottom: 9px; cursor: grab; position: relative;
+    overflow-wrap: anywhere; /* endereço ou nome comprido quebra dentro do cartão */
 }
 .pn-cartao:hover { border-color: #CFC7DC; }
 .pn-cartao.arrastando { opacity: .4; }
@@ -267,6 +268,9 @@
 .pn-cliente { font-size: 12.5px; color: var(--muted); }
 .pn-tit { font-weight: 500; letter-spacing: -.01em; margin: 1px 0 8px; line-height: 1.35; }
 .pn-quadro .pn-tit { margin-bottom: 0; }
+/* no funil, quem se reconhece primeiro é o órgão: ele em destaque, o produto em cinza */
+.pn-quadro .pn-cliente { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; }
+.pn-quadro .pn-tit { font-size: 12.5px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
 
 /* quem decide lá dentro: o cartão fala da pessoa, não só do órgão */
 .pn-quem { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: 12.5px; color: var(--muted); }
@@ -1687,3 +1691,42 @@ dialog.ed-janela::backdrop { background: rgba(42, 21, 69, .4); backdrop-filter: 
 .pa-revelado { margin: 0 0 4px; font-size: 13.5px; overflow-wrap: anywhere; }
 
 .pa-cab-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: flex-end; }
+
+/* ── Standby ──────────────────────────────────────────────────────────
+   Lead pausado: sai do funil para um bloco fechado no fim da tela, com
+   motivo e data de retomada. Na data, volta sozinho com o selo "retomar". */
+.pn-rel.retomar { background: #FBF3DF; color: var(--warn); font-weight: 500; }
+
+.pn-standby { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.pn-standby > summary {
+    display: flex; align-items: baseline; gap: 10px; padding: 13px 16px; cursor: pointer;
+    list-style: none; font-weight: 600;
+}
+.pn-standby > summary::-webkit-details-marker { display: none; }
+.pn-standby > summary::before { content: '▸'; color: var(--muted); transition: transform .15s; }
+.pn-standby[open] > summary::before { transform: rotate(90deg); }
+.pn-standby > summary small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+.pn-standby ul { list-style: none; margin: 0; padding: 0 8px 8px; }
+.pn-standby li a {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) auto; gap: 14px; align-items: center;
+    padding: 10px 8px; border-top: 1px solid var(--line); color: inherit; text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.pn-standby li a:hover { background: #FAF7FD; }
+.pn-standby__quem { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pn-standby__quem span { font-size: 12.5px; color: var(--muted); }
+.pn-standby__motivo { font-size: 13px; }
+.pn-standby__meta { display: flex; gap: 6px; align-items: center; font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 760px) {
+    .pn-standby li a { grid-template-columns: 1fr; gap: 6px; }
+}
+
+.pl-standby { margin-top: 22px; display: grid; gap: 10px; }
+.pl-standby-abrir { margin-top: 22px; }
+.pl-campo { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.pl-campo input {
+    font: inherit; font-size: 14px; color: var(--ink); padding: 8px 10px;
+    border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+.pl-campo input:focus-visible { outline: 2px solid var(--vivo); outline-offset: 1px; }
+.pl-standby-acoes { display: flex; gap: 8px; justify-content: flex-end; }

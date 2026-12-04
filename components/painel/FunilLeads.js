@@ -5,6 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { recortes, filtrarNegocios } from '@/lib/recortes.js';
 import { previsaoDoFunil, previsaoPonderada } from '@/lib/funil.js';
 import Quadro from '@/components/painel/Quadro.js';
+import BlocoStandby from '@/components/painel/BlocoStandby.js';
+import { emStandby } from '@/lib/standby.js';
 
 const HOJE = () => new Date().toISOString().slice(0, 10);
 
@@ -28,10 +30,14 @@ export default function FunilLeads({ negocios, pessoas, etapas, children }) {
   const buscaRef = useRef(null);
   const hoje = HOJE();
 
-  const marcas = useMemo(() => recortes({ negocios, hoje }), [negocios, hoje]);
+  // pausados saem do funil, dos números e da previsão; ficam no bloco do fim
+  const pausados = useMemo(() => negocios.filter((n) => emStandby(n, hoje)), [negocios, hoje]);
+  const ativos = useMemo(() => negocios.filter((n) => !emStandby(n, hoje)), [negocios, hoje]);
+
+  const marcas = useMemo(() => recortes({ negocios: ativos, hoje }), [ativos, hoje]);
   const visiveis = useMemo(
-    () => filtrarNegocios(negocios, { recorte, donoId, texto, hoje }),
-    [negocios, recorte, donoId, texto, hoje]
+    () => filtrarNegocios(ativos, { recorte, donoId, texto, hoje }),
+    [ativos, recorte, donoId, texto, hoje]
   );
 
   const vivos = visiveis.filter((n) => n.etapa !== 'Perdido');
@@ -133,6 +139,8 @@ export default function FunilLeads({ negocios, pessoas, etapas, children }) {
       ) : (
         <Quadro etapas={etapas} negocios={visiveis} tipo="leads" gaveta="Perdido" />
       )}
+
+      <BlocoStandby negocios={pausados} />
     </>
   );
 }

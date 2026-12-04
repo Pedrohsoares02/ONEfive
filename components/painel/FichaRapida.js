@@ -5,6 +5,8 @@ import { createPortal } from 'react-dom';
 import Link from 'next/link';
 
 import { resumoDoNegocio } from '@/lib/resumo.js';
+import { ehLead } from '@/lib/funil.js';
+import StandbyLead from '@/components/painel/StandbyLead.js';
 
 const HOJE = () => new Date().toISOString().slice(0, 10);
 
@@ -87,6 +89,10 @@ export default function FichaRapida({ negocio, campoData, aoFechar }) {
             <p className="pl-rot">Notas</p>
             <p className="pl-nota">{negocio.observacoes}</p>
           </>
+        )}
+
+        {ehLead(negocio) && negocio.etapa !== 'Perdido' && (
+          <StandbyLead negocio={negocio} aoMudar={aoFechar} />
         )}
 
         <Link className="pn-acao pn-acao--forte pl-ir" href={'/painel/negocio/' + negocio.id}>
