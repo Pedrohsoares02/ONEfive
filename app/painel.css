@@ -174,7 +174,6 @@
     letter-spacing: -.035em;
     margin: 0 0 4px;
 }
-.pn-marca em { font-style: normal; color: var(--muted); font-weight: 500; }
 
 /* ---------- casca do painel ---------- */
 .pn-topo {
@@ -187,7 +186,8 @@
     max-width: 1496px; margin: 0 auto; padding: 0 28px;
     height: 62px; display: flex; align-items: center; gap: 34px;
 }
-.pn-topo .pn-marca { margin: 0; display: flex; align-items: center; gap: 9px; font-size: 18px; }
+.pn-topo .pn-marca { margin: 0; display: flex; align-items: center; gap: 11px; font-size: 18px; color: inherit; text-decoration: none; }
+.pn-topo .pn-marca img { display: block; height: 24px; width: auto; }
 .pn-marca-sub {
     font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 400;
     text-transform: uppercase; letter-spacing: .18em;

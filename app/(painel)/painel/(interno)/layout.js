@@ -28,10 +28,10 @@ export default async function LayoutInterno({ children }) {
 
       <header className="pn-topo">
         <div className="pn-topo-in">
-          <p className="pn-marca">
-            <span>ONE<em>five</em></span>
+          <a className="pn-marca" href="/" aria-label="ONEfive — ir para o site">
+            <img src="/marca/logo-escura-painel.svg" alt="ONEfive" width="1348" height="416" />
             <span className="pn-marca-sub">painel</span>
-          </p>
+          </a>
           <NavPainel />
           <div className="pn-eu">
             <span>{pessoa.nome}</span>
