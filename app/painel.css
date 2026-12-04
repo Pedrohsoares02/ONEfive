@@ -1693,33 +1693,19 @@ dialog.ed-janela::backdrop { background: rgba(42, 21, 69, .4); backdrop-filter: 
 .pa-cab-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: flex-end; }
 
 /* ── Standby ──────────────────────────────────────────────────────────
-   Lead pausado: sai do funil para um bloco fechado no fim da tela, com
-   motivo e data de retomada. Na data, volta sozinho com o selo "retomar". */
+   Lead pausado: sai das colunas para a aba Standby, ao lado de Perdido,
+   com motivo e data de retomada. Na data, volta sozinho com o selo "retomar". */
 .pn-rel.retomar { background: #FBF3DF; color: var(--warn); font-weight: 500; }
 
-.pn-standby { margin-top: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
-.pn-standby > summary {
-    display: flex; align-items: baseline; gap: 10px; padding: 13px 16px; cursor: pointer;
-    list-style: none; font-weight: 600;
+.pn-gaveta--standby { border-top: 2px solid var(--metodo); }
+.pn-col--standby { border-top-color: var(--metodo); }
+.pn-col--standby .pn-cartao { cursor: pointer; }
+.pn-col-fechar {
+    margin-left: auto; border: 0; background: none; color: var(--muted); cursor: pointer;
+    font: inherit; font-size: 12px; padding: 2px 4px; border-radius: 4px;
 }
-.pn-standby > summary::-webkit-details-marker { display: none; }
-.pn-standby > summary::before { content: '▸'; color: var(--muted); transition: transform .15s; }
-.pn-standby[open] > summary::before { transform: rotate(90deg); }
-.pn-standby > summary small { color: var(--muted); font-weight: 400; font-size: 12.5px; }
-.pn-standby ul { list-style: none; margin: 0; padding: 0 8px 8px; }
-.pn-standby li a {
-    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) auto; gap: 14px; align-items: center;
-    padding: 10px 8px; border-top: 1px solid var(--line); color: inherit; text-decoration: none;
-    overflow-wrap: anywhere;
-}
-.pn-standby li a:hover { background: #FAF7FD; }
-.pn-standby__quem { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.pn-standby__quem span { font-size: 12.5px; color: var(--muted); }
-.pn-standby__motivo { font-size: 13px; }
-.pn-standby__meta { display: flex; gap: 6px; align-items: center; font-size: 12.5px; white-space: nowrap; }
-@media (max-width: 760px) {
-    .pn-standby li a { grid-template-columns: 1fr; gap: 6px; }
-}
+.pn-col-fechar:hover { color: var(--ink); background: #F1EBF8; }
+.pn-standby-motivo { flex-basis: 100%; margin: 2px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--ink); }
 
 .pl-standby { margin-top: 22px; display: grid; gap: 10px; }
 .pl-standby-abrir { margin-top: 22px; }
