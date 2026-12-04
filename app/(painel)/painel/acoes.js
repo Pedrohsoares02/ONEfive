@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache';
 
 import { criarClienteServidor } from '@/lib/supabase/servidor.js';
-import { moverEtapa, criarNegocio, salvarCampo, apagarNegocio, moverColina } from '@/lib/negocios.js';
+import { moverEtapa, criarNegocio, salvarCampo, apagarNegocio, moverColina, definirStandby } from '@/lib/negocios.js';
 import {
   criarTarefa, moverTarefa, renomearTarefa, apagarTarefa,
   ligarTarefa, moverBalao, arrumarFluxo, definirEspera, salvarTarefa,
@@ -37,6 +37,11 @@ export async function moverEtapaAcao(negocioId, novaEtapa) {
   await moverEtapa(cliente, negocioId, novaEtapa);
   revalidatePath('/painel', 'layout');
   return { ok: true };
+}
+
+/* dados = { motivo, ate } para pausar; null para tirar do standby. */
+export async function definirStandbyAcao(negocioId, dados) {
+  return executar((c) => definirStandby(c, negocioId, dados));
 }
 
 /* Os parceiros escolhidos no formulário entram junto. O percentual é

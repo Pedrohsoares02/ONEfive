@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { ehRedirecionamento } from '@/lib/erros.js';
 import { diasParado, estaParado } from '@/lib/parado.js';
+import { pedeRetomada } from '@/lib/standby.js';
 import { fechaEm } from '@/lib/recortes.js';
 import { PESO_ETAPA } from '@/lib/funil.js';
 import { moverEtapaAcao } from '@/app/(painel)/painel/acoes.js';
@@ -46,6 +47,7 @@ function Relogios({ negocio, campoData }) {
       ) : (
         <span className="pn-rel fraco">sem data</span>
       )}
+      {pedeRetomada(negocio, hoje) && <span className="pn-rel retomar">voltou do standby</span>}
       {dias !== null && (
         <span className={'pn-rel num' + (demais ? ' parado' : '')}>
           {demais ? `parado há ${dias} d` : `${dias} d`}
