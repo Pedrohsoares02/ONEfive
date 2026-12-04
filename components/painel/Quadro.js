@@ -66,10 +66,14 @@ function classeEtapa(etapa) {
 
 /* Quadro do funil. `gaveta` recolhe uma etapa numa aba vertical: Perdido
    ocupava um quinto da largura para guardar o que já morreu. */
-export default function Quadro({ etapas, negocios, tipo, gaveta, campoData = 'fechamento_previsto' }) {
+/* `pausados` (só em Leads) vira uma segunda aba, ao lado de Perdido: leads em
+   standby, fora das colunas até a data de retomada. Não recebe cartão
+   arrastado — pausar pede motivo e data, que se dão no painel do cartão. */
+export default function Quadro({ etapas, negocios, tipo, gaveta, pausados, campoData = 'fechamento_previsto' }) {
   const [lista, setLista] = useState(negocios);
   const [sobre, setSobre] = useState(null);
   const [abertaGaveta, setAbertaGaveta] = useState(false);
+  const [abertoStandby, setAbertoStandby] = useState(false);
   const [aberto, setAberto] = useState(null);
   const [, transicao] = useTransition();
 
@@ -103,7 +107,7 @@ export default function Quadro({ etapas, negocios, tipo, gaveta, campoData = 'fe
     mover(evento.dataTransfer.getData('text/plain'), etapa);
   }
 
-  function Cartao({ n }) {
+  function Cartao({ n, pausado }) {
     const quem = n.cliente?.contato?.[0] ?? null;
     return (
       <article
@@ -116,7 +120,7 @@ export default function Quadro({ etapas, negocios, tipo, gaveta, campoData = 'fe
           e.preventDefault();
           setAberto(n);
         }}
-        draggable
+        draggable={!pausado}
         onDragStart={(e) => {
           e.dataTransfer.setData('text/plain', n.id);
           e.currentTarget.classList.add('arrastando');
@@ -131,7 +135,15 @@ export default function Quadro({ etapas, negocios, tipo, gaveta, campoData = 'fe
           {quem ? quem.nome + (quem.cargo ? ' · ' + quem.cargo : '') : 'sem contato lá dentro'}
         </div>
 
-        <Relogios negocio={n} campoData={campoData} />
+        {pausado ? (
+          <div className="pn-relogios">
+            <span className="pn-rel num">volta {new Date(n.standby_ate + 'T00:00:00').toLocaleDateString('pt-BR', DIA_MES)}</span>
+            <span className="pn-rel">{n.etapa}</span>
+            <p className="pn-standby-motivo">{n.standby_motivo}</p>
+          </div>
+        ) : (
+          <Relogios negocio={n} campoData={campoData} />
+        )}
 
         <div className="pn-pe">
           <span className={'pn-valor num' + (dinheiro(n.valor_previsto) ? '' : ' pn-sem')}>
@@ -149,7 +161,7 @@ export default function Quadro({ etapas, negocios, tipo, gaveta, campoData = 'fe
     <>
     {aberto && (
       <FichaRapida
-        negocio={lista.find((n) => n.id === aberto.id) ?? aberto}
+        negocio={lista.find((n) => n.id === aberto.id) ?? pausados?.find((n) => n.id === aberto.id) ?? aberto}
         campoData={campoData}
         aoFechar={() => setAberto(null)}
       />
@@ -186,6 +198,36 @@ export default function Quadro({ etapas, negocios, tipo, gaveta, campoData = 'fe
           </div>
         );
       })}
+
+      {pausados && (abertoStandby ? (
+        <div className="pn-col pn-col--standby">
+          <div className="pn-col-cab">
+            <div className="pn-col-topo">
+              <span className="pn-col-nome">Standby</span>
+              <span className="pn-col-n">{pausados.length}</span>
+              <button type="button" className="pn-col-fechar" onClick={() => setAbertoStandby(false)} aria-label="Fechar Standby">✕</button>
+            </div>
+            <span className="pn-col-soma">fora da previsão até voltar</span>
+          </div>
+          {pausados.length === 0
+            ? <p className="pn-col-vazia">Nenhum lead pausado. Pause pelo painel do cartão.</p>
+            : [...pausados]
+                .sort((a, b) => a.standby_ate.localeCompare(b.standby_ate))
+                .map((n) => <Cartao key={n.id} n={n} pausado />)}
+        </div>
+      ) : (
+        <button
+          type="button"
+          className="pn-gaveta pn-gaveta--standby"
+          onClick={() => setAbertoStandby(true)}
+          title="Abrir Standby"
+        >
+          <span className="pn-gaveta__vert">
+            <b>Standby</b>
+            <i className="num">{pausados.length}</i>
+          </span>
+        </button>
+      ))}
 
       {naGaveta && (
         <button

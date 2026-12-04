@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { recortes, filtrarNegocios } from '@/lib/recortes.js';
 import { previsaoDoFunil, previsaoPonderada } from '@/lib/funil.js';
 import Quadro from '@/components/painel/Quadro.js';
-import BlocoStandby from '@/components/painel/BlocoStandby.js';
 import { emStandby } from '@/lib/standby.js';
 
 const HOJE = () => new Date().toISOString().slice(0, 10);
@@ -30,7 +29,7 @@ export default function FunilLeads({ negocios, pessoas, etapas, children }) {
   const buscaRef = useRef(null);
   const hoje = HOJE();
 
-  // pausados saem do funil, dos números e da previsão; ficam no bloco do fim
+  // pausados saem das colunas, dos números e da previsão; ficam na aba Standby
   const pausados = useMemo(() => negocios.filter((n) => emStandby(n, hoje)), [negocios, hoje]);
   const ativos = useMemo(() => negocios.filter((n) => !emStandby(n, hoje)), [negocios, hoje]);
 
@@ -134,13 +133,11 @@ export default function FunilLeads({ negocios, pessoas, etapas, children }) {
         </div>
       </div>
 
-      {visiveis.length === 0 ? (
+      {visiveis.length === 0 && pausados.length === 0 ? (
         <p className="pn-vazio">Nenhum lead neste corte. <button type="button" className="pn-limpar" onClick={limpar}>Ver todos</button></p>
       ) : (
-        <Quadro etapas={etapas} negocios={visiveis} tipo="leads" gaveta="Perdido" />
+        <Quadro etapas={etapas} negocios={visiveis} tipo="leads" gaveta="Perdido" pausados={pausados} />
       )}
-
-      <BlocoStandby negocios={pausados} />
     </>
   );
 }
